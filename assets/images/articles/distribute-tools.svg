@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="'Source Sans Pro', 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef4fb"/>
+      <stop offset="100%" stop-color="#e4ecf7"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#96a8cc"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#bg)"/>
+
+  <!-- divider -->
+  <line x1="600" y1="60" x2="600" y2="500" stroke="#b7c3e0" stroke-width="2" stroke-dasharray="6,6"/>
+  <circle cx="600" cy="280" r="22" fill="#ffffff" stroke="#96a8cc" stroke-width="2"/>
+  <text x="600" y="285" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">vs</text>
+
+  <!-- headers -->
+  <text x="280" y="42" text-anchor="middle" font-size="18" fill="#3f4f78" font-weight="700">OVER-PROVISIONED</text>
+  <text x="280" y="60" text-anchor="middle" font-size="12" fill="#5a6b8c">"just in case" access</text>
+
+  <text x="900" y="42" text-anchor="middle" font-size="18" fill="#3f4f78" font-weight="700">SCOPED</text>
+  <text x="900" y="60" text-anchor="middle" font-size="12" fill="#5a6b8c">matched to the role</text>
+
+  <!-- LEFT: synthesis agent -->
+  <g>
+    <rect x="130" y="85" width="300" height="70" rx="12" fill="rgb(124,142,222)"/>
+    <text x="280" y="115" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="600">Synthesis Agent</text>
+    <text x="280" y="138" text-anchor="middle" font-size="11.5" fill="#eaeaff">"use only the findings you're given"</text>
+  </g>
+
+  <path d="M280,155 L 280,190" stroke="#96a8cc" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="160" y="195" width="240" height="60" rx="10" fill="rgb(113,178,222)"/>
+    <text x="280" y="230" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600">search_web</text>
+  </g>
+
+  <!-- amber badge, own gap -->
+  <g transform="translate(430,225)">
+    <circle cx="0" cy="0" r="17" fill="rgb(230,173,94)"/>
+    <line x1="0" y1="-7" x2="0" y2="3" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="8" r="1.7" fill="#ffffff"/>
+  </g>
+
+  <path d="M280,255 L 280,290" stroke="#96a8cc" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="110" y="295" width="340" height="110" rx="14" fill="rgb(158,166,190)"/>
+    <text x="280" y="325" text-anchor="middle" font-size="13.5" fill="#ffffff" font-weight="600">reaches for it anyway</text>
+    <text x="280" y="350" text-anchor="middle" font-size="12" fill="#eef0f6">three searches run despite the</text>
+    <text x="280" y="370" text-anchor="middle" font-size="12" fill="#eef0f6">explicit instruction not to gather</text>
+    <text x="280" y="390" text-anchor="middle" font-size="12" fill="#eef0f6">new information</text>
+  </g>
+
+  <text x="280" y="440" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">a capability sitting in the list beats a sentence in the prompt</text>
+
+  <!-- RIGHT: synthesis agent -->
+  <g>
+    <rect x="750" y="85" width="300" height="70" rx="12" fill="rgb(124,142,222)"/>
+    <text x="900" y="115" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="600">Synthesis Agent</text>
+    <text x="900" y="138" text-anchor="middle" font-size="11.5" fill="#eaeaff">"use only the findings you're given"</text>
+  </g>
+
+  <path d="M900,155 L 900,190" stroke="#96a8cc" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="780" y="195" width="240" height="60" rx="10" fill="rgb(113,178,222)"/>
+    <text x="900" y="222" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600">verify_fact</text>
+    <text x="900" y="240" text-anchor="middle" font-size="10.5" fill="#eaf3fc">cannot search for new topics</text>
+  </g>
+
+  <!-- green badge -->
+  <g transform="translate(1050,225)">
+    <circle cx="0" cy="0" r="17" fill="#ffffff" stroke="rgb(112,195,148)" stroke-width="3"/>
+    <path d="M-6.5,-1 l4,4.5 l7.5,-9" fill="none" stroke="rgb(112,195,148)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <path d="M900,255 L 900,290" stroke="#96a8cc" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="730" y="295" width="340" height="110" rx="14" fill="rgb(230,133,172)"/>
+    <text x="900" y="325" text-anchor="middle" font-size="13.5" fill="#ffffff" font-weight="600">the gap stays a gap</text>
+    <text x="900" y="350" text-anchor="middle" font-size="12" fill="#fdeaf1">"editor opinions not covered by</text>
+    <text x="900" y="370" text-anchor="middle" font-size="12" fill="#fdeaf1">the provided findings" &#8212; flagged,</text>
+    <text x="900" y="390" text-anchor="middle" font-size="12" fill="#fdeaf1">not filled in from a source of its own</text>
+  </g>
+
+  <text x="900" y="440" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">same agent, same instruction &#8212; only the tool list changed</text>
+
+  <!-- footer: tool_choice strip -->
+  <line x1="120" y1="470" x2="1080" y2="470" stroke="#c3cde6" stroke-width="1.5"/>
+  <text x="600" y="500" text-anchor="middle" font-size="13.5" fill="#5a6b8c"><tspan font-weight="700" fill="#3f4f78">auto</tspan> lets it decide &#183; <tspan font-weight="700" fill="#3f4f78">any</tspan> guarantees a call, not a sensible one &#183; <tspan font-weight="700" fill="#3f4f78">forced</tspan> names the exact tool</text>
+
+  <text x="600" y="558" text-anchor="middle" font-size="17" fill="#5a6b8c">distributing tools &#8212; scope the list to the role before choosing how free the model is to use it</text>
+</svg>

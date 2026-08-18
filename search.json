@@ -2,8 +2,58 @@
 
 {
 "category": "AI",
-"title": "Production Agent Architecture: Manage Session State (Part 7)",
-"description": "Lessons Learned While Preparing for the Claude Architect CertificationThe las...",
+"title": "Select And Apply Built-In Tools",
+"description": "Part 12 · Domain 2, Task 2.5 - Select and apply built-in tools (Read, Write, ...",
+"url": "/blog/select-and-apply-builtin-tools.html",
+"image": "/assets/images/articles/select-and-apply-builtin-tools.svg",
+"author": "Istvan Dobrentei"
+}
+,
+
+{
+"category": "AI",
+"title": "Integrate MCP Servers",
+"description": "Part 11 · Domain 2, Task 2.4 - Integrate MCP servers into Claude Code and age...",
+"url": "/blog/integrate-mcp-servers.html",
+"image": "/assets/images/articles/integrate-mcp-servers.svg",
+"author": "Istvan Dobrentei"
+}
+,
+
+{
+"category": "AI",
+"title": "Distribute tools",
+"description": "Part 10 · Domain 2, Task 2.3 - Distribute tools appropriately across agents a...",
+"url": "/blog/distribute-tools.html",
+"image": "/assets/images/articles/distribute-tools.svg",
+"author": "Istvan Dobrentei"
+}
+,
+
+{
+"category": "AI",
+"title": "Implement structured error responses",
+"description": "Part 9 · Domain 2, Task 2.2 - Implement structured error responses for MCP to...",
+"url": "/blog/implement-structured-error-responses.html",
+"image": "/assets/images/articles/implement-structured-error-responses.svg",
+"author": "Istvan Dobrentei"
+}
+,
+
+{
+"category": "AI",
+"title": "Design effective tool interfaces",
+"description": "Part 8 · Domain 2, Task 2.1 - Design effective tool interfaces with clear des...",
+"url": "/blog/tool-interface-design.html",
+"image": "/assets/images/articles/tool-interface-design.svg",
+"author": "Istvan Dobrentei"
+}
+,
+
+{
+"category": "AI",
+"title": "Manage Session State",
+"description": "Part 7 · Domain 1, Task 1.7 - Manage session state, resumption, and forkingTh...",
 "url": "/blog/manage-session-state.html",
 "image": "/assets/images/articles/manage-session-state.svg",
 "author": "Istvan Dobrentei"
@@ -12,8 +62,8 @@
 
 {
 "category": "AI",
-"title": "Production Agent Architecture: Task Decomposition Strategies (Part 6)",
-"description": "Lessons Learned While Preparing for the Claude Architect CertificationTwo sha...",
+"title": "Task Decomposition Strategies",
+"description": "Part 6 · Domain 1, Task 1.6 - Task decomposition strategies for complex workf...",
 "url": "/blog/task-decomposition-strategies.html",
 "image": "/assets/images/articles/task-decomposition-strategies.svg",
 "author": "Istvan Dobrentei"
@@ -22,8 +72,8 @@
 
 {
 "category": "AI",
-"title": "Production Agent Architecture: Agent SDK Hooks (Part 5)",
-"description": "Lessons Learned While Preparing for the Claude Architect CertificationPicking...",
+"title": "Agent SDK Hooks",
+"description": "Part 5 · Domain 1, Task 1.5 - Agent SDK hooks for tool call interception and ...",
 "url": "/blog/agent-sdk-hooks.html",
 "image": "/assets/images/articles/agent-sdk-hooks.svg",
 "author": "Istvan Dobrentei"
@@ -32,8 +82,8 @@
 
 {
 "category": "AI",
-"title": "Production Agent Architecture: Multi Step Workflows (Part 4)",
-"description": "Lessons Learned While Preparing for the Claude Architect CertificationBack to...",
+"title": "Multi Step Workflows",
+"description": "Part 4 · Domain 1, Task 1.4 - Multi-step workflows with enforcement and hando...",
 "url": "/blog/multi-step-workflows.html",
 "image": "/assets/images/articles/multi-step-workflows.svg",
 "author": "Istvan Dobrentei"
@@ -42,8 +92,8 @@
 
 {
 "category": "AI",
-"title": "Production Agent Architecture: Configure Subagent Invocation (Part 3)",
-"description": "Lessons Learned While Preparing for the Claude Architect CertificationA diffe...",
+"title": "Configure Subagent Invocation",
+"description": "Part 3 · Domain 1, Task 1.3 - Configure subagent invocationA different exampl...",
 "url": "/blog/configure-subagent-invocation.html",
 "image": "/assets/images/articles/configure-subagent-invocation.svg",
 "author": "Istvan Dobrentei"
@@ -52,8 +102,8 @@
 
 {
 "category": "AI",
-"title": "Production Agent Architecture: The Coordinator Subagent (Part 2)",
-"description": "Lessons Learned While Preparing for the Claude Architect CertificationFrom on...",
+"title": "The Coordinator Subagent",
+"description": "Part 2 · Domain 1, Task 1.2 - Coordinator subagent orchestrationFrom one agen...",
 "url": "/blog/coordinator-subagent.html",
 "image": "/assets/images/articles/coordinator-subagent.svg",
 "author": "Istvan Dobrentei"
@@ -62,8 +112,8 @@
 
 {
 "category": "AI",
-"title": "Production Agent Architecture: The Agentic Loop (Part 1)",
-"description": "Lessons learned while preparing for the Claude Architect CertificationWhat is...",
+"title": "The Agentic Loop",
+"description": "Part 1 · Domain 1, Task 1.1 - Agentic Loop LifecycleWhat is an agentic loop?W...",
 "url": "/blog/agentic-loop.html",
 "image": "/assets/images/articles/agentic-loop.svg",
 "author": "Istvan Dobrentei"

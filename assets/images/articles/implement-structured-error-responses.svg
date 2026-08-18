@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="'Source Sans Pro', 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef4fb"/>
+      <stop offset="100%" stop-color="#e4ecf7"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#96a8cc"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#bg)"/>
+
+  <!-- divider -->
+  <line x1="600" y1="60" x2="600" y2="555" stroke="#b7c3e0" stroke-width="2" stroke-dasharray="6,6"/>
+  <circle cx="600" cy="300" r="22" fill="#ffffff" stroke="#96a8cc" stroke-width="2"/>
+  <text x="600" y="305" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">vs</text>
+
+  <!-- headers -->
+  <text x="280" y="42" text-anchor="middle" font-size="18" fill="#3f4f78" font-weight="700">FLAT STRING</text>
+  <text x="280" y="60" text-anchor="middle" font-size="12" fill="#5a6b8c">is_error=True, "Operation failed."</text>
+
+  <text x="900" y="42" text-anchor="middle" font-size="18" fill="#3f4f78" font-weight="700">STRUCTURED ERROR</text>
+  <text x="900" y="60" text-anchor="middle" font-size="12" fill="#5a6b8c">errorCategory + isRetryable + message</text>
+
+  <!-- LEFT: tool box -->
+  <g>
+    <rect x="90" y="85" width="380" height="70" rx="12" fill="rgb(113,178,222)"/>
+    <text x="280" y="115" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="600">process_refund({'amount': 650})</text>
+    <text x="280" y="138" text-anchor="middle" font-size="12" fill="#eaf3fc">is_error=True &#8212; "Operation failed."</text>
+  </g>
+
+  <path d="M280,155 L 280,190" stroke="#96a8cc" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- three wrong guesses -->
+  <g>
+    <rect x="70" y="195" width="420" height="140" rx="14" fill="rgb(158,166,190)"/>
+    <text x="280" y="222" text-anchor="middle" font-size="13.5" fill="#ffffff" font-weight="600">the model fills the gap with guesses</text>
+    <text x="90" y="252" font-size="12.5" fill="#eef0f6">&#8226; order ID may not exist</text>
+    <text x="90" y="277" font-size="12.5" fill="#eef0f6">&#8226; may already be refunded</text>
+    <text x="90" y="302" font-size="12.5" fill="#eef0f6">&#8226; temporary payment system issue</text>
+    <text x="280" y="325" text-anchor="middle" font-size="11.5" fill="#e4e7ef" font-style="italic">none of these are true</text>
+  </g>
+
+  <!-- amber warning badge in its own gap -->
+  <g transform="translate(510,265)">
+    <circle cx="0" cy="0" r="18" fill="rgb(230,173,94)"/>
+    <line x1="0" y1="-8" x2="0" y2="3" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="9" r="1.8" fill="#ffffff"/>
+  </g>
+
+  <text x="280" y="365" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">the real reason &#8212; a $500 policy limit &#8212; was never said</text>
+
+  <!-- empty vs access failure, left side lower block -->
+  <g>
+    <rect x="70" y="400" width="420" height="100" rx="14" fill="rgb(158,166,190)"/>
+    <text x="280" y="428" text-anchor="middle" font-size="13.5" fill="#ffffff" font-weight="600">"No orders found." &#8212; is_error=False</text>
+    <text x="280" y="452" text-anchor="middle" font-size="12" fill="#eef0f6">same words, same flag, whether the search</text>
+    <text x="280" y="472" text-anchor="middle" font-size="12" fill="#eef0f6">ran and found nothing, or never completed</text>
+  </g>
+  <text x="280" y="530" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">a suppressed access failure is invisible downstream</text>
+
+  <!-- RIGHT: tool box -->
+  <g>
+    <rect x="720" y="85" width="410" height="70" rx="12" fill="rgb(113,178,222)"/>
+    <text x="925" y="115" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="600">process_refund({'amount': 650})</text>
+    <text x="925" y="138" text-anchor="middle" font-size="12" fill="#eaf3fc">is_error=True &#8212; category: business, retryable: false</text>
+  </g>
+
+  <path d="M925,155 L 925,190" stroke="#96a8cc" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- correct answer box -->
+  <g>
+    <rect x="720" y="195" width="410" height="140" rx="14" fill="rgb(230,133,172)"/>
+    <text x="925" y="225" text-anchor="middle" font-size="13.5" fill="#ffffff" font-weight="600">the model states the real reason</text>
+    <text x="925" y="255" text-anchor="middle" font-size="12.5" fill="#fdeaf1">"exceeds the $500 auto-approval limit,</text>
+    <text x="925" y="278" text-anchor="middle" font-size="12.5" fill="#fdeaf1">requires manual review by a human agent"</text>
+    <text x="925" y="308" text-anchor="middle" font-size="11.5" fill="#fbdcea" font-style="italic">correct, not guessed</text>
+  </g>
+
+  <!-- green check badge, mirrors the amber badge's gap-side placement -->
+  <g transform="translate(690,265)">
+    <circle cx="0" cy="0" r="18" fill="#ffffff" stroke="rgb(112,195,148)" stroke-width="3"/>
+    <path d="M-7,-1 l4.5,5 l8,-9.5" fill="none" stroke="rgb(112,195,148)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="925" y="365" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">same tool, same order &#8212; only the error content changed</text>
+
+  <!-- local recovery block -->
+  <g>
+    <rect x="720" y="400" width="410" height="100" rx="14" fill="rgb(230,133,172)"/>
+    <text x="925" y="428" text-anchor="middle" font-size="13.5" fill="#ffffff" font-weight="600">lookup_order &#8212; retried locally, one turn</text>
+    <text x="925" y="452" text-anchor="middle" font-size="12" fill="#fdeaf1">isRetryable: false means "already tried,"</text>
+    <text x="925" y="472" text-anchor="middle" font-size="12" fill="#fdeaf1">not "never possible"</text>
+  </g>
+  <text x="925" y="530" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">retry close to the failure when it's cheap to retry</text>
+
+  <text x="600" y="585" text-anchor="middle" font-size="17" fill="#5a6b8c">structured error responses &#8212; isError is the flag, the content next to it is the explanation</text>
+</svg>

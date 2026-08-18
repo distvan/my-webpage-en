@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="'Source Sans Pro', 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef4fb"/>
+      <stop offset="100%" stop-color="#e4ecf7"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#96a8cc"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#bg)"/>
+
+  <!-- divider -->
+  <line x1="600" y1="60" x2="600" y2="555" stroke="#b7c3e0" stroke-width="2" stroke-dasharray="6,6"/>
+  <circle cx="600" cy="300" r="22" fill="#ffffff" stroke="#96a8cc" stroke-width="2"/>
+  <text x="600" y="305" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">vs</text>
+
+  <!-- headers -->
+  <text x="280" y="42" text-anchor="middle" font-size="18" fill="#3f4f78" font-weight="700">AMBIGUOUS BOUNDARY</text>
+  <text x="280" y="60" text-anchor="middle" font-size="12" fill="#5a6b8c">description alone decides nothing</text>
+
+  <text x="900" y="42" text-anchor="middle" font-size="18" fill="#3f4f78" font-weight="700">NAMED BOUNDARY</text>
+  <text x="900" y="60" text-anchor="middle" font-size="12" fill="#5a6b8c">format, example, explicit exclusion</text>
+
+  <!-- LEFT: two overlapping tool boxes -->
+  <g>
+    <rect x="70" y="90" width="230" height="80" rx="12" fill="rgb(113,178,222)" opacity="0.92"/>
+    <text x="185" y="126" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600">analyze_content</text>
+    <text x="185" y="146" text-anchor="middle" font-size="11.5" fill="#eaf3fc">"Analyzes content."</text>
+  </g>
+  <g>
+    <rect x="200" y="150" width="230" height="80" rx="12" fill="rgb(113,178,222)"/>
+    <text x="315" y="186" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600">analyze_document</text>
+    <text x="315" y="206" text-anchor="middle" font-size="11.5" fill="#eaf3fc">"Analyzes a document."</text>
+  </g>
+
+  <!-- amber warning badge, own gap, no overlap with boxes -->
+  <g transform="translate(465,178)">
+    <circle cx="0" cy="0" r="18" fill="rgb(230,173,94)"/>
+    <line x1="0" y1="-8" x2="0" y2="3" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="9" r="1.8" fill="#ffffff"/>
+  </g>
+
+  <!-- wobble arrow: biased system prompt pushes the pick -->
+  <path d="M100,270 C 160,255 130,300 200,290 C 260,282 240,315 320,300" stroke="rgb(230,173,94)" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <text x="210" y="332" text-anchor="middle" font-size="12.5" fill="#8a6a2f" font-weight="600">"internal docs are stale, check the web first"</text>
+  <text x="210" y="350" text-anchor="middle" font-size="11.5" fill="#5a6b8c" font-style="italic">a system prompt that never names either tool</text>
+
+  <!-- outcome box: flips every time -->
+  <g>
+    <rect x="100" y="380" width="360" height="100" rx="16" fill="rgb(158,166,190)"/>
+    <text x="280" y="415" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="600">pick flips, run to run</text>
+    <text x="280" y="438" text-anchor="middle" font-size="12.5" fill="#eef0f6">source: 'Q3 report' &#8594; a fabricated URL</text>
+    <text x="280" y="457" text-anchor="middle" font-size="12.5" fill="#eef0f6">nothing in the task changed &#8212; the wording did</text>
+  </g>
+
+  <text x="280" y="530" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">same generic 'source' field on both tools</text>
+
+  <!-- RIGHT: two clearly separated tool boxes with named boundary -->
+  <g>
+    <rect x="740" y="90" width="220" height="90" rx="12" fill="rgb(113,178,222)"/>
+    <text x="850" y="128" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600">extract_web_results</text>
+    <text x="850" y="149" text-anchor="middle" font-size="11.5" fill="#eaf3fc">input: url (e.g. https://&#8230;)</text>
+    <text x="850" y="166" text-anchor="middle" font-size="11.5" fill="#eaf3fc">not for uploaded files</text>
+  </g>
+  <g>
+    <rect x="740" y="200" width="220" height="90" rx="12" fill="rgb(113,178,222)"/>
+    <text x="850" y="238" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600">analyze_document</text>
+    <text x="850" y="259" text-anchor="middle" font-size="11.5" fill="#eaf3fc">input: filename (e.g. minutes.pdf)</text>
+    <text x="850" y="276" text-anchor="middle" font-size="11.5" fill="#eaf3fc">not for links to web pages</text>
+  </g>
+
+  <!-- explicit two-way boundary arrow between the two boxes -->
+  <path d="M965,150 C 1010,165 1010,205 965,220" stroke="rgb(112,195,148)" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M965,220 C 1000,205 1000,165 965,150" stroke="rgb(112,195,148)" stroke-width="0" fill="none"/>
+  <text x="1040" y="190" text-anchor="middle" font-size="11" fill="#3d7a54" font-weight="600" transform="rotate(90 1040 190)">use the other, not this</text>
+
+  <!-- same wobble path, this time blocked -->
+  <path d="M770,300 C 830,285 800,330 870,320 C 930,312 910,345 990,330" stroke="rgb(230,173,94)" stroke-width="3" fill="none" stroke-dasharray="5,5" opacity="0.55"/>
+  <g transform="translate(940,322)">
+    <circle cx="0" cy="0" r="15" fill="#ffffff" stroke="rgb(112,195,148)" stroke-width="3"/>
+    <path d="M-6,-1 l4,4 l7,-8" fill="none" stroke="rgb(112,195,148)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="850" y="352" text-anchor="middle" font-size="11.5" fill="#5a6b8c" font-style="italic">same biased prompt, nothing left for it to push</text>
+
+  <!-- outcome box: unmoved -->
+  <g>
+    <rect x="740" y="380" width="220" height="100" rx="16" fill="rgb(230,133,172)"/>
+    <text x="850" y="415" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="600">unmoved</text>
+    <text x="850" y="438" text-anchor="middle" font-size="12.5" fill="#fdeaf1">filename: 'Q3 report'</text>
+    <text x="850" y="457" text-anchor="middle" font-size="12.5" fill="#fdeaf1">same pick, all three runs</text>
+  </g>
+
+  <text x="850" y="530" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">url vs. filename &#8212; the schema carries the boundary too</text>
+
+  <text x="600" y="585" text-anchor="middle" font-size="17" fill="#5a6b8c">tool interface design &#8212; a description, a schema, and a name are the whole interface</text>
+</svg>

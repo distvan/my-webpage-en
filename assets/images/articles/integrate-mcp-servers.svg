@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" font-family="'Source Sans Pro', 'Segoe UI', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef4fb"/>
+      <stop offset="100%" stop-color="#e4ecf7"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#96a8cc"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" fill="url(#bg)"/>
+
+  <!-- top strip: config scoping -->
+  <g>
+    <rect x="120" y="30" width="420" height="56" rx="10" fill="#ffffff" stroke="rgb(124,142,222)" stroke-width="2"/>
+    <text x="330" y="53" text-anchor="middle" font-size="13.5" fill="#3f4f78" font-weight="700">.mcp.json</text>
+    <text x="330" y="72" text-anchor="middle" font-size="11" fill="#5a6b8c">checked in &#8212; whole team, ${TOKEN} expanded</text>
+  </g>
+  <g>
+    <rect x="660" y="30" width="420" height="56" rx="10" fill="#ffffff" stroke="rgb(113,178,222)" stroke-width="2"/>
+    <text x="870" y="53" text-anchor="middle" font-size="13.5" fill="#3f4f78" font-weight="700">~/.claude.json</text>
+    <text x="870" y="72" text-anchor="middle" font-size="11" fill="#5a6b8c">one machine &#8212; personal or experimental</text>
+  </g>
+
+  <!-- divider -->
+  <line x1="600" y1="110" x2="600" y2="470" stroke="#b7c3e0" stroke-width="2" stroke-dasharray="6,6"/>
+  <circle cx="600" cy="290" r="22" fill="#ffffff" stroke="#96a8cc" stroke-width="2"/>
+  <text x="600" y="295" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">vs</text>
+
+  <!-- headers -->
+  <text x="280" y="122" text-anchor="middle" font-size="17" fill="#3f4f78" font-weight="700">"Searches the codebase."</text>
+  <text x="280" y="140" text-anchor="middle" font-size="12" fill="#5a6b8c">search_codebase, bare description</text>
+
+  <text x="900" y="122" text-anchor="middle" font-size="17" fill="#3f4f78" font-weight="700">states the capability gap</text>
+  <text x="900" y="140" text-anchor="middle" font-size="12" fill="#5a6b8c">resolves renamed &amp; aliased imports</text>
+
+  <!-- LEFT: grep wins -->
+  <g>
+    <rect x="150" y="160" width="260" height="60" rx="10" fill="rgb(113,178,222)"/>
+    <text x="280" y="196" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="600">grep + search_codebase</text>
+  </g>
+
+  <path d="M280,220 L 280,255" stroke="#96a8cc" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="130" y="260" width="300" height="130" rx="14" fill="rgb(158,166,190)"/>
+    <text x="280" y="290" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600">grep wins, 3 for 3</text>
+    <text x="280" y="315" text-anchor="middle" font-size="12" fill="#eef0f6">grep({'pattern': 'sendNotification'})</text>
+    <text x="280" y="335" text-anchor="middle" font-size="12" fill="#eef0f6">grep({'pattern': 'sendNotification'})</text>
+    <text x="280" y="355" text-anchor="middle" font-size="12" fill="#eef0f6">grep({'pattern': 'sendNotification'})</text>
+    <text x="280" y="378" text-anchor="middle" font-size="11" fill="#e4e7ef" font-style="italic">misses renamed-import call sites</text>
+  </g>
+
+  <!-- amber badge -->
+  <g transform="translate(450,325)">
+    <circle cx="0" cy="0" r="17" fill="rgb(230,173,94)"/>
+    <line x1="0" y1="-7" x2="0" y2="3" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="8" r="1.7" fill="#ffffff"/>
+  </g>
+
+  <text x="280" y="425" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">a strong built-in prior beats an unexplained newcomer</text>
+
+  <!-- RIGHT: search_codebase wins -->
+  <g>
+    <rect x="770" y="160" width="260" height="60" rx="10" fill="rgb(113,178,222)"/>
+    <text x="900" y="196" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="600">grep + search_codebase</text>
+  </g>
+
+  <path d="M900,220 L 900,255" stroke="#96a8cc" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <g>
+    <rect x="750" y="260" width="300" height="130" rx="14" fill="rgb(230,133,172)"/>
+    <text x="900" y="290" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="600">search_codebase wins, 3 for 3</text>
+    <text x="900" y="315" text-anchor="middle" font-size="12" fill="#fdeaf1">search_codebase({'query': '...'})</text>
+    <text x="900" y="335" text-anchor="middle" font-size="12" fill="#fdeaf1">search_codebase({'query': '...'})</text>
+    <text x="900" y="355" text-anchor="middle" font-size="12" fill="#fdeaf1">search_codebase({'query': '...'})</text>
+    <text x="900" y="378" text-anchor="middle" font-size="11" fill="#fbdcea" font-style="italic">resolves the aliased import correctly</text>
+  </g>
+
+  <!-- green check badge -->
+  <g transform="translate(1070,325)">
+    <circle cx="0" cy="0" r="17" fill="#ffffff" stroke="rgb(112,195,148)" stroke-width="3"/>
+    <path d="M-6.5,-1 l4,4.5 l7.5,-9" fill="none" stroke="rgb(112,195,148)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="900" y="425" text-anchor="middle" font-size="13" fill="#5a6b8c" font-style="italic">same tools, same query &#8212; only the description changed</text>
+
+  <!-- footer: resource catalog -->
+  <line x1="120" y1="450" x2="1080" y2="450" stroke="#c3cde6" stroke-width="1.5"/>
+  <text x="600" y="480" text-anchor="middle" font-size="13.5" fill="#5a6b8c">no catalog: <tspan font-weight="700" fill="#3f4f78">list_documents &#8594; read_document</tspan>, 2 turns &#160;&#183;&#160; catalog in context: <tspan font-weight="700" fill="#3f4f78">read_document</tspan>, 1 turn</text>
+
+  <text x="600" y="540" text-anchor="middle" font-size="17" fill="#5a6b8c">MCP servers &#8212; scope who gets the tools, then earn the pick against what the model already trusts</text>
+</svg>
