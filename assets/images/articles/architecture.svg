@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2b5797"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c4701d"/>
+    </marker>
+    <style>
+      .box{fill:#fff;stroke:#2b5797;stroke-width:1.5}
+      .t{font-size:14px;fill:#1d2b3a;text-anchor:middle}
+      .s{font-size:12px;fill:#4a5a6a;text-anchor:middle}
+      .ln{stroke:#2b5797;stroke-width:1.6;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="1200" height="660" fill="#ffffff"/>
+  <text x="600" y="38" font-size="22" font-weight="bold" fill="#1d2b3a" text-anchor="middle">Invoice triage: the model suggests, the harness decides</text>
+
+  <!-- harness -->
+  <rect x="30" y="66" width="852" height="566" rx="14" fill="#f4f7fb" stroke="#2b5797" stroke-width="2"/>
+  <text x="46" y="92" font-size="15" font-weight="bold" fill="#2b5797">Harness: deterministic TypeScript code (OpenWorker Harness SDK)</text>
+
+  <!-- row 1 -->
+  <rect class="box" x="50" y="110" width="150" height="70" rx="8"/><text class="t" x="125" y="142">incoming/*.pdf</text><text class="s" x="125" y="160">supplier invoices</text>
+  <rect class="box" x="215" y="110" width="150" height="70" rx="8"/><text class="t" x="290" y="142">Duplicate check</text><text class="s" x="290" y="160">SHA-256 of the file</text>
+  <rect class="box" x="380" y="110" width="150" height="70" rx="8"/><text class="t" x="455" y="142">Text extraction</text><text class="s" x="455" y="160">from the PDF</text>
+  <rect class="box" x="545" y="110" width="150" height="70" rx="8"/><text class="t" x="620" y="142">Injection signal</text><text class="s" x="620" y="160">heuristic scanner</text>
+  <rect class="box" x="710" y="110" width="155" height="70" rx="8"/><text class="t" x="787" y="138">Hide sensitive data</text><text class="s" x="787" y="156">IBAN, tax id, e-mail</text><text class="s" x="787" y="171">→ placeholders</text>
+  <path class="ln" d="M200,145 L213,145"/><path class="ln" d="M365,145 L378,145"/><path class="ln" d="M530,145 L543,145"/><path class="ln" d="M695,145 L708,145"/>
+  <path class="ln" d="M787,180 L787,246"/>
+
+  <!-- row 2 (right to left) -->
+  <rect x="630" y="250" width="235" height="90" rx="8" fill="#e8f0ff" stroke="#2b5797" stroke-width="2.2"/>
+  <text class="t" x="747" y="274" font-weight="bold">Agent toolset: only 2 tools</text>
+  <text class="s" x="747" y="296">read_invoice</text><text class="s" x="747" y="314">submit_decision</text>
+  <text class="s" x="747" y="332" fill="#a33">no file tools · no delete</text>
+  <rect class="box" x="430" y="255" width="175" height="80" rx="8"/><text class="t" x="517" y="286">Validation</text><text class="s" x="517" y="305">schema, closed category list,</text><text class="s" x="517" y="320">supplier master data</text>
+  <rect class="box" x="230" y="255" width="175" height="80" rx="8"/><text class="t" x="317" y="286">Cross-check</text><text class="s" x="317" y="305">values must be in the text,</text><text class="s" x="317" y="320">amount on the total line</text>
+  <rect class="box" x="50" y="255" width="160" height="80" rx="8"/><text class="t" x="130" y="281">Review policy</text><text class="s" x="130" y="300">rules, not model confidence</text><text class="s" x="130" y="318">auto · approval · manual</text>
+  <path class="ln" d="M630,295 L607,295"/><path class="ln" d="M430,295 L407,295"/><path class="ln" d="M230,295 L212,295"/>
+  <text class="s" x="517" y="352" fill="#a33">rejected → errors back to the model (max 3 tries)</text>
+
+  <!-- row 3 -->
+  <path class="ln" d="M130,335 L130,396"/>
+  <rect class="box" x="50" y="400" width="160" height="72" rx="8"/><text class="t" x="130" y="430">Safe path builder</text><text class="s" x="130" y="449">no "../" tricks</text>
+  <rect class="box" x="240" y="400" width="190" height="72" rx="8"/><text class="t" x="335" y="430">File router</text><text class="s" x="335" y="449">copy + archive, never delete</text>
+  <rect class="box" x="460" y="400" width="175" height="72" rx="8"/><text class="t" x="547" y="430">Audit log</text><text class="s" x="547" y="449">CSV + JSONL, with reasoning</text>
+  <path class="ln" d="M210,436 L238,436"/><path class="ln" d="M430,436 L458,436"/>
+
+  <!-- outputs -->
+  <path class="ln" d="M335,472 L335,506"/>
+  <rect x="50" y="510" width="585" height="100" rx="8" fill="#ffffff" stroke="#8fa6c2" stroke-dasharray="5 4"/>
+  <text x="66" y="534" font-size="13" font-weight="bold" fill="#2b5797">Folders on the company's disk</text>
+  <text x="66" y="558" font-size="13" fill="#1d2b3a" font-family="Consolas, monospace">sorted/&lt;year&gt;/&lt;category&gt;/   pending_approval/</text>
+  <text x="66" y="580" font-size="13" fill="#1d2b3a" font-family="Consolas, monospace">needs_manual_review/   processed_originals/   audit/</text>
+  <text x="66" y="600" font-size="12" fill="#4a5a6a">The originals are never changed or deleted.</text>
+
+  <!-- LLM -->
+  <rect x="958" y="240" width="222" height="110" rx="14" fill="#fff4e5" stroke="#c4701d" stroke-width="2.2"/>
+  <text x="1069" y="270" font-size="16" font-weight="bold" fill="#7a4310" text-anchor="middle">LLM</text>
+  <text class="s" x="1069" y="292">Claude Sonnet 5.5 (cloud)</text>
+  <text class="s" x="1069" y="309">or a local model (Ollama)</text>
+  <text class="s" x="1069" y="334">reads text, suggests a decision</text>
+  <path d="M867,295 L956,295" stroke="#c4701d" stroke-width="2" fill="none" marker-start="url(#o)" marker-end="url(#o)"/>
+  <text x="920" y="283" font-size="12" fill="#7a4310" text-anchor="middle">tool calls</text>
+
+  <!-- key -->
+  <rect x="958" y="440" width="222" height="92" rx="10" fill="#ffffff" stroke="#999" stroke-dasharray="6 4"/>
+  <text class="t" x="1069" y="468">API key in the environment</text>
+  <text class="s" x="1069" y="490">read by the harness,</text>
+  <text class="s" x="1069" y="507">never sent to the model</text>
+  <path d="M1069,440 L1069,354" stroke="#999" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#o)"/>
+  <text x="1077" y="402" font-size="12" fill="#777">authentication only</text>
+
+  <text x="1170" y="650" font-size="11" fill="#8a97a6" text-anchor="end">github.com/distvan/invoice-triage-agent</text>
+</svg>
