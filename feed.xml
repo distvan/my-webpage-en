@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://www.en.dobrenteiistvan.hu/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.en.dobrenteiistvan.hu/" rel="alternate" type="text/html" /><updated>2026-12-09T15:51:20+00:00</updated><id>https://www.en.dobrenteiistvan.hu/feed.xml</id><title type="html">Döbrentei István</title><subtitle>Döbrentei István oldala</subtitle><entry><title type="html">The LLM Is the Easy Part: Where Agent Safety Really Comes From</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html" rel="alternate" type="text/html" title="The LLM Is the Easy Part: Where Agent Safety Really Comes From" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html"><![CDATA[<p><em>A small project after the DeepLearning.AI course “Agent Harness Engineering”: an AI agent that sorts invoices, built with the open-source OpenWorker Harness SDK.</em></p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://www.en.dobrenteiistvan.hu/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.en.dobrenteiistvan.hu/" rel="alternate" type="text/html" /><updated>2026-12-09T17:17:41+00:00</updated><id>https://www.en.dobrenteiistvan.hu/feed.xml</id><title type="html">Döbrentei István</title><subtitle>Döbrentei István oldala</subtitle><entry><title type="html">The LLM Is the Easy Part: Where Agent Safety Really Comes From</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html" rel="alternate" type="text/html" title="The LLM Is the Easy Part: Where Agent Safety Really Comes From" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html"><![CDATA[<p><em>A small project after the DeepLearning.AI course “Agent Harness Engineering”: an AI agent that sorts invoices, built
+with the open-source OpenWorker Harness SDK.</em></p>
 
 <hr />
 
@@ -6,16 +7,16 @@
 
 <ul>
   <li>I built an AI agent that sorts supplier invoices. The model only <em>suggests</em> a decision; my code (the harness)
-  checks it, files the invoice and writes the audit log. The agent has two tools and no way to delete anything.</li>
+checks it, files the invoice and writes the audit log. The agent has two tools and no way to delete anything.</li>
   <li>With Claude Sonnet 5.5 it handled all 12 test invoices correctly (12/12), in about 85 seconds, for about <strong>1 cent
-  per invoice</strong>.</li>
+per invoice</strong>.</li>
   <li>My most useful fix came from an attack that <em>failed</em>: it showed that, in one case, safety depended on the model and
-  not on my code. Now it doesn’t.</li>
+not on my code. Now it doesn’t.</li>
   <li>Bank details are hidden before the model sees the text. With two small local models (no cloud at all) nothing was
-  filed to the wrong place either, but nothing was automated: <strong>the model decides the efficiency, the harness decides
-  the safety.</strong></li>
+filed to the wrong place either, but nothing was automated: <strong>the model decides the efficiency, the harness decides
+the safety.</strong></li>
   <li>I’m a PHP developer; I built this TypeScript project with my own multi-agent development pipeline (more about it
-  in my next article).</li>
+in my next article).</li>
 </ul>
 
 <hr />
@@ -24,10 +25,11 @@
 and the answer is right. Real companies are not like that. They have invoices with missing data, suppliers nobody knows, big
 amounts that need a manager’s approval, and sometimes documents with hidden text that tries to trick the AI.</p>
 
-<p>I recently finished the short course <strong>Agent Harness Engineering</strong> from DeepLearning.AI, with Andrew Ng and Rohit
+<p>I recently took the short course <strong>Agent Harness Engineering</strong> from DeepLearning.AI, with Andrew Ng and Rohit
 Prasad. The example in the course is an agent that cleans up a messy Downloads folder, built with the open-source
-<strong>OpenWorker Harness SDK</strong>. I liked the idea, but I wanted to see if it also works for a real business process. So I
-built an <strong>invoice triage agent</strong>. It reads supplier invoices (PDF files), puts them into categories, renames and files them,
+<strong>OpenWorker Harness SDK</strong>. At the end, Andrew asks everyone to go and build their own harness, because, in his words,
+knowing how to build one <em>“is one of the most important skills of AI engineering”</em>, and practising it yourself is
+how you deepen that knowledge. So I took him up on it, but I wanted something closer to real business work than a Downloads folder: an <strong>invoice triage agent</strong>. It reads supplier invoices (PDF files), puts them into categories, renames and files them,
 and writes an audit log.</p>
 
 <p>The code is on GitHub: <strong><a href="https://github.com/distvan/invoice-triage-agent">github.com/distvan/invoice-triage-agent</a></strong></p>
@@ -45,7 +47,7 @@ folder and type the numbers into a spreadsheet.</p>
 <ul>
   <li><strong>An invoice is untrusted input.</strong> Its text can contain instructions for the model. This is called prompt injection.</li>
   <li><strong>Models make things up.</strong> They can invent a category, misread a date, or give an amount that looks right but
-  isn’t.</li>
+isn’t.</li>
   <li><strong>Secrets can leak.</strong> If an API key is in the model’s context, it can end up in a log or in an answer.</li>
   <li><strong>Accounting needs proof.</strong> “The AI decided it” is not an audit trail.</li>
 </ul>
@@ -57,22 +59,22 @@ check before anything happens, and what we write down afterwards. In my project 
 
 <ul>
   <li><strong>The LLM</strong> reads the invoice text and suggests a decision: supplier, date, amount, currency, invoice number,
-  category, a short summary and the reason for its choice.</li>
+category, a short summary and the reason for its choice.</li>
   <li><strong>The harness</strong> does everything else, always in the same predictable way: it extracts the text, checks the
-  decision, compares it with the invoice, decides if a person needs to look at it, moves the files and writes the log.</li>
+decision, compares it with the invoice, decides if a person needs to look at it, moves the files and writes the log.</li>
 </ul>
 
 <p>The agent has only <strong>two tools</strong>: <code class="language-plaintext highlighter-rouge">read_invoice</code> and <code class="language-plaintext highlighter-rouge">submit_decision</code>. It has no tool to list, move, copy or delete
 files. This is the whole agent definition:</p>
 
 <div class="language-ts highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
-<span class="err"> </span> <span class="nx">name</span><span class="p">:</span> <span class="dl">"</span><span class="s2">invoice-triage-v1</span><span class="dl">"</span><span class="p">,</span>
-<span class="err"> </span> <span class="nx">defaultModel</span><span class="p">:</span> <span class="p">{</span> <span class="nl">provider</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Anthropic</span><span class="dl">"</span><span class="p">,</span> <span class="nx">name</span><span class="p">:</span> <span class="nx">modelId</span> <span class="p">},</span>
-<span class="err"> </span> <span class="nx">tools</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">invoices.read_invoice</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">invoices.submit_decision</span><span class="dl">"</span><span class="p">],</span>
-<span class="err"> </span> <span class="nx">planning</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nx">memory</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nx">scheduling</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
-<span class="err"> </span> <span class="nx">builtinTools</span><span class="p">:</span> <span class="p">{</span> <span class="nl">askUser</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nx">readHistory</span><span class="p">:</span> <span class="kc">false</span> <span class="p">},</span>
-<span class="err"> </span> <span class="nx">approvals</span><span class="p">:</span> <span class="p">{</span> <span class="nl">mode</span><span class="p">:</span> <span class="dl">"</span><span class="s2">never</span><span class="dl">"</span> <span class="p">},</span>
-<span class="err"> </span> <span class="nx">limits</span><span class="p">:</span> <span class="p">{</span> <span class="nl">maxModelCalls</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="nx">maxOutputTokens</span><span class="p">:</span> <span class="mi">8000</span><span class="p">,</span> <span class="nx">maxOutputTokensPerCall</span><span class="p">:</span> <span class="mi">1024</span><span class="p">,</span> <span class="nx">summaryTokens</span><span class="p">:</span> <span class="mi">256</span> <span class="p">},</span>
+  <span class="nl">name</span><span class="p">:</span> <span class="dl">"</span><span class="s2">invoice-triage-v1</span><span class="dl">"</span><span class="p">,</span>
+  <span class="nx">defaultModel</span><span class="p">:</span> <span class="p">{</span> <span class="nl">provider</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Anthropic</span><span class="dl">"</span><span class="p">,</span> <span class="nx">name</span><span class="p">:</span> <span class="nx">modelId</span> <span class="p">},</span>
+  <span class="nx">tools</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">invoices.read_invoice</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">invoices.submit_decision</span><span class="dl">"</span><span class="p">],</span>
+  <span class="nx">planning</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nx">memory</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nx">scheduling</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+  <span class="nx">builtinTools</span><span class="p">:</span> <span class="p">{</span> <span class="nl">askUser</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nx">readHistory</span><span class="p">:</span> <span class="kc">false</span> <span class="p">},</span>
+  <span class="nx">approvals</span><span class="p">:</span> <span class="p">{</span> <span class="nl">mode</span><span class="p">:</span> <span class="dl">"</span><span class="s2">never</span><span class="dl">"</span> <span class="p">},</span>
+  <span class="nx">limits</span><span class="p">:</span> <span class="p">{</span> <span class="nl">maxModelCalls</span><span class="p">:</span> <span class="mi">8</span><span class="p">,</span> <span class="nx">maxOutputTokens</span><span class="p">:</span> <span class="mi">8000</span><span class="p">,</span> <span class="nx">maxOutputTokensPerCall</span><span class="p">:</span> <span class="mi">1024</span><span class="p">,</span> <span class="nx">summaryTokens</span><span class="p">:</span> <span class="mi">256</span> <span class="p">},</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
@@ -191,11 +193,11 @@ with security in mind, I found gaps that a real system would have to close. The 
 
 <ul>
   <li><strong>It doesn’t detect invoice fraud.</strong> My checks make sure the model read the invoice correctly, not that the invoice
-  is real. A fake invoice with a known supplier’s name and the fraudster’s bank account could be filed automatically.
-  A real system must compare the bank details with a verified supplier list.</li>
+is real. A fake invoice with a known supplier’s name and the fraudster’s bank account could be filed automatically.
+A real system must compare the bank details with a verified supplier list.</li>
   <li><strong>My harness has bugs too.</strong> It reads the PDF, waits for the model, and then copies the file again by its name.
-  Someone who can write to the input folder could swap the file in those seconds. The fix is to open the file once
-  and keep working with those exact bytes.</li>
+Someone who can write to the input folder could swap the file in those seconds. The fix is to open the file once
+and keep working with those exact bytes.</li>
   <li><strong>“Approval” is just a folder,</strong> with no login or permissions behind it.</li>
   <li><strong>The data and the audit log are not encrypted</strong> or protected against changes.</li>
   <li><strong>The injection scanner is only a warning signal.</strong> The real protection is that the agent has no dangerous tools.</li>
@@ -305,16 +307,16 @@ invoices from real users, because twelve made-up ones only show that the idea wo
 
 <ol>
   <li><strong>Put the safety rules in the code, not in the prompt.</strong> “Do not delete files” in a prompt is only a wish. Not
-   having a delete tool is a guarantee.</li>
+having a delete tool is a guarantee.</li>
   <li><strong>Treat the model’s answer as a suggestion.</strong> Check it, compare it with the source, and send it back with clear
-   error messages.</li>
+error messages.</li>
   <li><strong>Decide about human review with rules.</strong> Use limits, unknown suppliers and failed checks, not the model’s own
-   confidence.</li>
+confidence.</li>
   <li><strong>Attack your own system, and ask “what if?”.</strong> My most important fix came from an attack that <em>didn’t</em> work.</li>
   <li><strong>A better model gives you more automation; the harness gives you safety.</strong> With the weak local models nothing
-   went wrong, but nothing was automated either.</li>
+went wrong, but nothing was automated either.</li>
   <li><strong>Measure it.</strong> A small evaluation set with expected results turned “it seems to work” into a real number and a
-   test I can run again.</li>
+test I can run again.</li>
 </ol>
 
 <p>For me, this is what AI Solution Engineering is about: taking a powerful but unpredictable model and building a system
