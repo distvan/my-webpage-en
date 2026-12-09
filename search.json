@@ -2,6 +2,16 @@
 
 {
 "category": "AI",
+"title": "The LLM Is the Easy Part: Where Agent Safety Really Comes From",
+"description": "A small project after the DeepLearning.AI course “Agent Harness Engineering”:...",
+"url": "/blog/ai-invoice-agent-harness.html",
+"image": "/assets/images/articles/invoice-agent-harness.svg",
+"author": "Istvan Dobrentei"
+}
+,
+
+{
+"category": "AI",
 "title": "Select And Apply Built-In Tools",
 "description": "Part 12 · Domain 2, Task 2.5 - Select and apply built-in tools (Read, Write, ...",
 "url": "/blog/select-and-apply-builtin-tools.html",
