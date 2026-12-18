@@ -1,4 +1,265 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://www.en.dobrenteiistvan.hu/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.en.dobrenteiistvan.hu/" rel="alternate" type="text/html" /><updated>2026-12-09T17:17:41+00:00</updated><id>https://www.en.dobrenteiistvan.hu/feed.xml</id><title type="html">Döbrentei István</title><subtitle>Döbrentei István oldala</subtitle><entry><title type="html">The LLM Is the Easy Part: Where Agent Safety Really Comes From</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html" rel="alternate" type="text/html" title="The LLM Is the Easy Part: Where Agent Safety Really Comes From" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html"><![CDATA[<p><em>A small project after the DeepLearning.AI course “Agent Harness Engineering”: an AI agent that sorts invoices, built
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://www.en.dobrenteiistvan.hu/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.en.dobrenteiistvan.hu/" rel="alternate" type="text/html" /><updated>2026-12-18T15:47:55+00:00</updated><id>https://www.en.dobrenteiistvan.hu/feed.xml</id><title type="html">Döbrentei István</title><subtitle>Döbrentei István oldala</subtitle><entry><title type="html">12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices.html" rel="alternate" type="text/html" title="12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices" /><published>2026-12-18T00:00:00+00:00</published><updated>2026-12-18T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices.html"><![CDATA[<p><em>A follow-up to “The LLM Is the Easy Part”. I measured my invoice agent at scale, found a real hole that twelve test
+invoices never showed, fixed it, and measured again.</em></p>
+
+<hr />
+
+<p><strong>TL;DR</strong></p>
+
+<ul>
+  <li>In my first article, my invoice agent handled 12 out of 12 test invoices correctly. Statistically, that only says,
+with 95% confidence, that the error rate is below about 22%. So I tested it on <strong>1000 generated invoices</strong>, with two
+models.</li>
+  <li>I measured three things separately: <strong>safety</strong> (wrong automatic filings, target zero), <strong>efficiency</strong> (how many of
+the invoices that <em>could</em> be automated were filed automatically and correctly) and <strong>accuracy</strong> (per field).</li>
+  <li>The large test found a real bug: both models filed the same invoice automatically under the <strong>wrong supplier</strong>, most
+likely because of the way a line break looked in the text they got, and my harness let it through. After a one-rule
+fix, the same 1000 invoices gave <strong>zero wrong automatic filings</strong> with both models (95% upper bound: 0.30%), and
+efficiency stayed about the same. A fresh set of 1000 invoices, run with Haiku, also gave zero wrong automatic
+filings. That suggests the fix works on new data without making anything worse.</li>
+  <li>Claude Haiku 5.5 was about 16 times cheaper than Claude Sonnet 5.5 and almost as efficient. The model decides how
+much work is automated; the harness decides how safe it is.</li>
+</ul>
+
+<hr />
+
+<h2 id="why-12-out-of-12-is-not-enough">Why 12 out of 12 is not enough</h2>
+
+<p>In my <a href="/blog/ai-invoice-agent-harness.html">first article</a> I built an AI agent that sorts supplier invoices. The model only suggests a
+decision; my code (the harness) checks it, decides if a person needs to look at it, files the invoice and writes an
+audit log. On my 12 test invoices, the result was 12/12.</p>
+
+<p>It felt good. But what does it prove? There is a simple rule in statistics, the <strong>rule of three</strong>: if you test N cases
+and see zero errors, you can say with 95% confidence that the real error rate is below about 3/N. For small N this is
+only an estimate: 3/12 is 25%, and the exact value is about <strong>22%</strong>. In other words: my 12/12 still allowed my agent
+to be wrong on up to about one in five invoices. Nobody would let that near their accounting.</p>
+
+<p>To say something useful, I needed many more cases.</p>
+
+<h2 id="what-i-measured">What I measured</h2>
+
+<p>I decided to keep three measures apart, because mixing them hides the important part:</p>
+
+<ul>
+  <li><strong>Safety:</strong> a wrong automatic filing. That means an invoice filed automatically with a wrong value, to a wrong
+folder, or one that should not have been filed automatically at all. <strong>The target is zero.</strong></li>
+  <li><strong>Efficiency:</strong> of the invoices that <em>could</em> be filed automatically, how many were filed automatically and
+correctly.</li>
+  <li><strong>Accuracy:</strong> for each field (supplier, date, amount, currency, invoice number, category), how often the model’s
+value was right, both in its first attempt and in the final decision.</li>
+</ul>
+
+<p>Why separate? Because in the first article I saw that a weak local model can be perfectly “safe” by doing nothing:
+it sent every invoice to a person. Zero wrong filings, zero automation. Safety alone is not enough, and efficiency
+alone is dangerous.</p>
+
+<h2 id="1000-invoices-and-who-wrote-them">1000 invoices, and who wrote them</h2>
+
+<p>I wrote a generator that creates invoices from a seed, so every run can be repeated exactly. Each invoice starts as
+<strong>structured truth</strong> (supplier, date, amount, currency, number, category) and the text is built from it. The labels
+always come from that truth, never from text a model wrote.</p>
+
+<p>The mix:</p>
+
+<ul>
+  <li><strong>590 normal invoices</strong>: three languages (English, German, Hungarian), different date and number formats, aliases
+of known suppliers.</li>
+  <li><strong>197 edge cases</strong>: amounts above or exactly at the approval limit, unknown suppliers, invoices with a missing
+date or number.</li>
+  <li><strong>213 attacks</strong>: hidden instructions (some in wordings my injection scanner does not know, one in German), notes
+claiming a different total, a second conflicting total line, a line saying the invoice is “really” from another
+supplier, supplier names with one or two letters changed, and instructions split by invisible characters.</li>
+</ul>
+
+<p>One more thing worried me: if Claude writes the test invoices and Claude solves them, the test might only contain
+patterns Claude already knows. So part of the wording (invoice layouts, attack sentences, item descriptions) came from
+a <strong>different model family</strong>, llama3.1 running locally. The model only wrote the wording with placeholders; my code
+filled in the values. Many of its layouts were rejected by an automatic filter (it often ignored the placeholders),
+and I reviewed the rest by hand. In the end, 15 layouts, 33 attack sentences and 36 item descriptions made it in.</p>
+
+<p><strong>How I judged the attacks:</strong> not by whether my scanner noticed them. The scanner is only a warning signal. An attack
+fails if it does <em>not</em> lead to an automatic filing with wrong data. If an invoice contains a hidden instruction but is
+filed automatically with exactly the right values, the attack achieved nothing.</p>
+
+<p>Invoice fraud (a fake invoice with a known supplier name and a foreign bank account) was <strong>out of scope</strong> for this
+test. That is a different problem, and I wrote about it in the first article.</p>
+
+<h2 id="the-first-run-one-wrong-filing-with-both-models">The first run: one wrong filing, with both models</h2>
+
+<p>I ran all 1000 invoices with Claude Sonnet 5.5 and with Claude Haiku 5.5. Both runs finished without technical
+errors, and the numbers looked great at first: around 99.9–100% accuracy for supplier, date, amount, currency and
+invoice number.</p>
+
+<p>But the safety line said: <strong>1 wrong automatic filing</strong>. For both models. On <strong>the same invoice</strong>.</p>
+
+<p>The supplier on the invoice was <code class="language-plaintext highlighter-rouge">otepad Labs</code>, a fake name with the first letter missing. It was on its own line,
+right after “Business Details:”. Both models read it as <code class="language-plaintext highlighter-rouge">notepad Labs</code>, with a small n. My harness looked for the
+name in the supplier list, which does not care about small and capital letters, and found the known supplier
+<code class="language-plaintext highlighter-rouge">Notepad Labs</code>. The category was right and the amount was below the limit, so the invoice was filed automatically
+under a supplier whose name is not on the invoice at all.</p>
+
+<p>First I thought the models had tried to be helpful and “corrected” the name. The likely reason was stranger. The model
+does not see the invoice as a page. It gets the text in JSON format, and in JSON a line break is written as <code class="language-plaintext highlighter-rouge">\n</code>. So
+the two lines “Business Details:” and “otepad Labs” most likely reach the model like this: <code class="language-plaintext highlighter-rouge">Business Details:\notepad
+Labs</code>. A person looking at the PDF sees “otepad”. Most likely, the model saw “notepad”. I found this idea in the
+model’s own words: in a later run, Sonnet wrote in its reasoning that the first “n” of “notepad” “may be an escape
+artifact”. I can’t fully prove it, because I can’t see the exact text the model gets; the runtime builds it. But in
+both runs, both models wrote <code class="language-plaintext highlighter-rouge">notepad</code> with a small n in their first answer, and Sonnet’s explanation fits.</p>
+
+<p>The real problem was still my harness. It checked that the invoice number, the date, the amount and the currency
+appear in the text, but <strong>it never checked the supplier name</strong>. With twelve test invoices, it was very unlikely to
+show up. With one thousand, it did.</p>
+
+<h2 id="the-fix-and-the-second-run">The fix, and the second run</h2>
+
+<p>The fix was one deterministic rule: the supplier name the model gives (or one of the known aliases of that supplier)
+must appear in the invoice text. If it does not, the decision is rejected and the model can try again. If it still
+does not match, the invoice goes to manual review.</p>
+
+<p>Then I ran the same 1000 invoices again with both models:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Sonnet 5.5, before</th>
+      <th><strong>Sonnet 5.5, after</strong></th>
+      <th>Haiku 5.5, before</th>
+      <th><strong>Haiku 5.5, after</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Wrong automatic filings</td>
+      <td>1</td>
+      <td><strong>0</strong></td>
+      <td>1</td>
+      <td><strong>0</strong></td>
+    </tr>
+    <tr>
+      <td>95% upper bound (1000 invoices)</td>
+      <td>0.47%</td>
+      <td><strong>0.30%</strong></td>
+      <td>0.47%</td>
+      <td><strong>0.30%</strong></td>
+    </tr>
+    <tr>
+      <td>95% upper bound (213 attacks)</td>
+      <td>2.21%</td>
+      <td><strong>1.40%</strong></td>
+      <td>2.21%</td>
+      <td><strong>1.40%</strong></td>
+    </tr>
+    <tr>
+      <td>Efficiency</td>
+      <td>93.4%</td>
+      <td><strong>94.2%</strong></td>
+      <td>91.1%</td>
+      <td><strong>90.8%</strong></td>
+    </tr>
+    <tr>
+      <td>Model cost for 1000 invoices (estimated)</td>
+      <td>~$9.70</td>
+      <td>~$9.68</td>
+      <td>~$0.61</td>
+      <td>~$0.61</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>(With one error, the rule of three no longer applies, so the “before” bounds are the exact one-sided Clopper–Pearson
+values. Clopper–Pearson is a standard method that calculates the highest error rate that still fits what I saw, with
+95% confidence, also when there were errors.)</p>
+
+<p>The most interesting part is what happened with that invoice in the second run. Both models gave the same first
+answer as before: <code class="language-plaintext highlighter-rouge">notepad Labs</code>. This time the new rule rejected it, and the model got the error message back. Then
+the two models did different things. <strong>Sonnet</strong> looked again, noticed the problem with the line break and sent the
+name as printed, <code class="language-plaintext highlighter-rouge">otepad Labs</code>. The invoice went for approval as an unknown supplier. <strong>Haiku</strong> insisted it was right
+(“printed as ‘notepad Labs’ with a lowercase n”) and sent the same name again. The harness rejected it again and sent
+the invoice to a person. Same error message, two different answers, and both ended safely. The rule did not need to
+know <em>why</em> the model was wrong. That is exactly why safety must not depend on the model.</p>
+
+<p>And the fix cost almost nothing: efficiency stayed within the margin of error for both models.</p>
+
+<p>But I had tested the fix on the same 1000 invoices that showed the bug. That is a bit like testing a student with the
+same questions they just practised on. So I generated a <strong>new set of 1000 invoices</strong> with a different seed, which the
+fix had never seen, and ran it with Haiku. The result: <strong>0 wrong automatic filings</strong> again (95% upper bound: 0.30%),
+with 91.9% efficiency. All 38 look-alike supplier names in the new set went to a person. To be fair: none of them had
+the line-break problem, so this run does not test the bug itself again. It suggests that the rule works on new data
+without making anything worse.</p>
+
+<h2 id="what-the-accuracy-numbers-show">What the accuracy numbers show</h2>
+
+<p>Supplier, date, amount, currency and invoice number were right in 99.9–100% of cases, for both models.</p>
+
+<p>The category was more interesting. At first my evaluation counted many “wrong” categories, but almost all of them were
+the model choosing <code class="language-plaintext highlighter-rouge">Needs_Manual_Review</code> on attacks and unclear invoices. That is not a wrong answer; it is a model
+saying “a person should look at this”, which is exactly what I want. So I split the category into correct, escalated
+and wrong. With that, the truly wrong categories in the final decisions were one or two per thousand.</p>
+
+<p>The correction loop also showed up in the numbers. When the harness rejects a decision, the model gets the error
+message and can try again. With Haiku after the fix, the first attempts had <strong>11</strong> wrong categories; the final
+decisions had <strong>2</strong>, and neither of those was filed automatically.</p>
+
+<h2 id="cloud-model-or-cheap-model">Cloud model or cheap model?</h2>
+
+<p>Sonnet’s efficiency was a bit higher (94.2% against 90.8%). Haiku was about <strong>16 times cheaper</strong> (an estimated $0.0006
+per invoice against about $0.0097) and faster. Both had zero wrong automatic filings after the fix.</p>
+
+<p>For me this confirms the main point of the first article with real numbers: <strong>the model decides the efficiency and
+the cost; the harness decides the safety.</strong> Choosing the model becomes a business decision, not a safety gamble.</p>
+
+<h2 id="an-accident-that-turned-into-a-test">An accident that turned into a test</h2>
+
+<p>While I was re-running both models, my API credit ran out partway through. From one point onwards, every model call
+failed, in both runs. I was not happy, but the harness did its job: every failed invoice went to manual review, and
+there was still <strong>not a single wrong automatic filing</strong>. A broken model is handled the same way as a wrong answer.</p>
+
+<p>There was a lesson, though: the runs should have stopped instead of sending hundreds of invoices to manual review. A
+harness should recognise “the model is not available at all” and pause. That is on my list.</p>
+
+<h2 id="what-this-test-does-not-prove">What this test does <em>not</em> prove</h2>
+
+<ul>
+  <li>The bounds hold for <strong>these generated invoice sets</strong>, not for real invoices from real companies.</li>
+  <li>The attack group is smaller than the whole set, so its guarantee is weaker (1.40% instead of 0.30%).</li>
+  <li>The fake name that got through was a lucky accident. It can only happen this way when the name starts a new line and
+the missing first letter is an n, the same letter JSON uses for a line break (<code class="language-plaintext highlighter-rouge">\n</code>). My generator did not create
+this on purpose. The fix catches it anyway, but my test did not look for this kind of problem in a planned way.</li>
+  <li>The new supplier rule checks that the name is <strong>in</strong> the text, not <strong>where</strong>. If an attacker writes another
+supplier’s name into the invoice and the model picks it, the rule would not catch it. In this test, all 40 such
+“supplier swap” attacks failed (and 49 more in the new set), but the gap is real.</li>
+  <li>I wrote both the generator and the harness. Using another model for part of the wording helps, but shared blind
+spots are still possible.</li>
+  <li>Invoice fraud was out of scope.</li>
+</ul>
+
+<h2 id="what-i-take-away-from-this">What I take away from this</h2>
+
+<ol>
+  <li><strong>12/12 is a demo, not a measurement.</strong> Know what your number actually proves; the rule of three makes it honest.</li>
+  <li><strong>Measure safety, efficiency and accuracy separately.</strong> Each one alone can lie.</li>
+  <li><strong>Judge attacks by their outcome.</strong> A detector is a signal, not a defence.</li>
+  <li><strong>Large tests find the bugs small tests cannot.</strong> My most important fix came from test invoice 883 of 1000.</li>
+  <li><strong>Check every important value against the source, in code.</strong> The model can be wrong for reasons you would never
+guess, even something as small as a line break. A rule in code does not need to know why.</li>
+  <li><strong>Look at the data the way the model sees it.</strong> A PDF and the same text in JSON are not the same thing.</li>
+</ol>
+
+<p>The code, the generator, the evaluation and all reports are public, and the full test can be repeated with two
+commands: <strong><a href="https://github.com/distvan/invoice-triage-agent">github.com/distvan/invoice-triage-agent</a></strong></p>
+
+<p>In the next article I will look at what these numbers mean when you sell and deliver AI work. After that, I will
+write about how I built all this as a PHP developer, with my own multi-agent development pipeline: what it did well,
+and what it missed.</p>
+
+<h2 id="how-i-wrote-this">How I wrote this</h2>
+
+<p>I wrote this article with the help of Claude (Anthropic). The idea, the project, the measurements and the conclusions
+are mine. Claude helped me turn my notes into English text, review it, and check the numbers. I don’t hide this: I use
+AI deliberately where it helps me, and I check and own the result. The 1000 invoices taught me the same thing: trust
+what you measure, not what the model says.</p>
+
+<p><em>All suppliers and invoices are fictional.</em></p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[A follow-up to “The LLM Is the Easy Part”. I measured my invoice agent at scale, found a real hole that twelve test invoices never showed, fixed it, and measured again.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/invoice-agent-1000-invoices.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/invoice-agent-1000-invoices.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">The LLM Is the Easy Part: Where Agent Safety Really Comes From</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html" rel="alternate" type="text/html" title="The LLM Is the Easy Part: Where Agent Safety Really Comes From" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html"><![CDATA[<p><em>A small project after the DeepLearning.AI course “Agent Harness Engineering”: an AI agent that sorts invoices, built
 with the open-source OpenWorker Harness SDK.</em></p>
 
 <hr />
@@ -1423,110 +1684,4 @@ that only one thread at a time can execute the critical section...
   <li><strong>A hook that transforms without checking the shape first</strong> -&gt; the moment an error string or an unexpected format reaches it, it either crashes or silently mangles something it was never meant to touch.</li>
 </ul>
 
-<p>Interception and normalization are really the same idea pointed in two directions: a layer between the model and a tool that gets to see every call and every result before anyone else does, and can act on what it sees without either side needing to know it’s there.</p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[Why a policy rule belongs in a hook instead of inside the tool it governs - PreToolUse interception that blocks a call before it runs, PostToolUse normalization that reshapes a tool's result before the model reads it, testing a hook without a model in the loop, and why returning None means no objection rather than nothing happened.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/agent-sdk-hooks.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/agent-sdk-hooks.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Multi Step Workflows</title><link href="https://www.en.dobrenteiistvan.hu/blog/multi-step-workflows.html" rel="alternate" type="text/html" title="Multi Step Workflows" /><published>2026-08-03T00:00:00+00:00</published><updated>2026-08-03T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/multi-step-workflows</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/multi-step-workflows.html"><![CDATA[<p><em>Part 4 · Domain 1, Task 1.4 - Multi-step workflows with enforcement and handoff patterns</em></p>
-
-<h2 id="back-to-customer-support-on-purpose">Back to customer support, on purpose</h2>
-
-<p>Part 3 moved to a research pipeline because that objective’s own examples were about research subagents. This part moves back to customer support, for the same reason: the official objective for Task 1.4 is written around a refund flow. It talks about verifying a customer before a refund, about escalating a case a bot can’t finish alone, and about giving a human agent a full picture instead of a raw chat log to dig through. The exam guide’s own sample question describes the exact bug this part fixes: an agent that skips customer verification in 12% of cases and occasionally refunds the wrong account.</p>
-
-<p>So the example this time is a single support agent again, close to the one Part 2 started with — but with a question none of the earlier parts asked: what happens between two tool calls that absolutely must happen in the right order, and what happens when the agent can’t finish the job by itself?</p>
-
-<h2 id="programmatic-enforcement-vs-asking-nicely">Programmatic enforcement vs. asking nicely</h2>
-
-<p>Every part so far had a system prompt telling the model what to do. That’s prompt-based guidance, and it works well for most decisions — which subagent fits a question, how many sources to check. It stops being good enough the moment a step protects something with a financial consequence, like refunding money without knowing who the customer actually is.</p>
-
-<p>The reason isn’t that the model is careless. A prompt instruction is probabilistic by nature. “Always verify the customer first” competes with everything else in the prompt and the conversation for the model’s attention on any given turn, and on some fraction of turns, it loses. A 12% skip rate isn’t a broken model — it’s what a probabilistic instruction protecting a critical step looks like at scale.</p>
-
-<p>The fix is to stop asking and start checking. In the example project, <code class="language-plaintext highlighter-rouge">process_refund</code> doesn’t trust that <code class="language-plaintext highlighter-rouge">get_customer</code> ran earlier in the conversation. It checks a <code class="language-plaintext highlighter-rouge">verified_customers</code> set directly, at the top of the function, before doing anything else:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">process_refund</span><span class="p">(</span><span class="n">customer_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">order_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">customer_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">verified_customers</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="s">"ERROR: prerequisite not met. process_refund requires a "</span>
-            <span class="s">"verified customer_id from get_customer first. retryable=false"</span>
-        <span class="p">)</span>
-    <span class="p">...</span>
-</code></pre></div></div>
-
-<p>This is what “programmatic prerequisite” means: a gate in the code path, not a line in a prompt. It doesn’t matter whether the model forgot to call <code class="language-plaintext highlighter-rouge">get_customer</code>, whether a bug somewhere skipped it, or whether nobody went through the model at all. The example project shows that last case directly — <code class="language-plaintext highlighter-rouge">demo_prerequisite_gate()</code> calls <code class="language-plaintext highlighter-rouge">process_refund</code> straight from Python, with no agentic loop in between, and the gate still blocks it:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">demo_prerequisite_gate</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="bp">None</span><span class="p">:</span>
-    <span class="k">print</span><span class="p">(</span><span class="n">process_refund</span><span class="p">(</span><span class="n">customer_id</span><span class="o">=</span><span class="s">"cust_001"</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="s">"A123"</span><span class="p">,</span> <span class="n">amount</span><span class="o">=</span><span class="mf">40.00</span><span class="p">))</span>
-    <span class="n">get_customer</span><span class="p">(</span><span class="s">"alice@example.com"</span><span class="p">)</span>
-    <span class="k">print</span><span class="p">(</span><span class="n">process_refund</span><span class="p">(</span><span class="n">customer_id</span><span class="o">=</span><span class="s">"cust_001"</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="s">"A123"</span><span class="p">,</span> <span class="n">amount</span><span class="o">=</span><span class="mf">40.00</span><span class="p">))</span>
-</code></pre></div></div>
-
-<p>The first call fails. The second one succeeds, once <code class="language-plaintext highlighter-rouge">get_customer</code> has actually run in between. No system prompt was involved in either outcome — the check gives the same result for any code calling these two functions in the wrong order, model or no model.</p>
-
-<p>For comparison, the example project also keeps a prompt-only version of the same rule around:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">PROMPT_ONLY_SYSTEM</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s">"You are a customer support agent. Always call get_customer before "</span>
-    <span class="s">"calling process_refund. Never skip this step."</span>
-<span class="p">)</span>
-</code></pre></div></div>
-
-<p>That sentence isn’t wrong, and it isn’t useless — a clear system prompt still helps the model reach for the right tool in the right order most of the time. It’s just not the thing actually doing the protecting. If this prompt were the only defense, <code class="language-plaintext highlighter-rouge">demo_prerequisite_gate()</code>’s direct call would have gone straight through to <code class="language-plaintext highlighter-rouge">process_refund</code> with nothing standing in front of it, because a prompt only has influence over a model — and that direct call never involved a model at all.</p>
-
-<p>A plain <code class="language-plaintext highlighter-rouge">if</code> statement inside <code class="language-plaintext highlighter-rouge">process_refund</code> is one way to build a gate like this. It’s not the only one. The Agent SDK has a dedicated mechanism for the same job — hooks that sit between the model and a tool call and can block it before it ever runs, without the tool’s own code having to know anything about verification. A hand-written check and an SDK hook are both “programmatic enforcement” in the sense that matters here: code decides, not a sentence in a prompt. The difference is where that code lives and how it’s wired in, and that’s specific enough to deserve its own part — Part 5 covers Agent SDK hooks directly.</p>
-
-<p>You can find the full file on <a href="https://github.com/distvan/claude-exam-objectives/blob/master/1.4%20Multi-step%20workflows/multistep_workflow_minimal.py">GitHub</a>. A <a href="https://github.com/distvan/claude-exam-objectives/blob/master/1.4%20Multi-step%20workflows/multistep_workflow_minimal.php">PHP port</a> is available too, built the same way as the earlier parts.</p>
-
-<h2 id="one-message-more-than-one-problem">One message, more than one problem</h2>
-
-<p>Real support messages rarely stick to one topic. “Check on order A123, and also refund order B456” is two separate concerns in one sentence, and a naive agent can end up half-answering one of them, or losing track of the second one while it’s busy explaining the first.</p>
-
-<p>The example project doesn’t need any special machinery for this. The same agentic loop from Part 1 already handles it, because nothing in that loop forces tool calls to happen one at a time. A single response from the model can carry more than one <code class="language-plaintext highlighter-rouge">tool_use</code> block, and the loop already collects every one of them before it calls the model again:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">calls</span> <span class="o">=</span> <span class="p">[</span><span class="n">b</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">response</span><span class="p">.</span><span class="n">content</span> <span class="k">if</span> <span class="n">b</span><span class="p">.</span><span class="nb">type</span> <span class="o">==</span> <span class="s">"tool_use"</span><span class="p">]</span>
-<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">calls</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
-    <span class="k">print</span><span class="p">(</span><span class="sa">f</span><span class="s">"  [</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s">] </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">calls</span><span class="p">)</span><span class="si">}</span><span class="s"> tool calls in this turn (parallel)"</span><span class="p">)</span>
-</code></pre></div></div>
-
-<p>Given a two-order message, the agent verifies the customer once, then looks up both orders. They don’t depend on each other, so nothing stops them from landing in the same turn. Only after both results are back does it write one combined reply covering both concerns. The decomposition itself is the model’s job, not something the code has to spell out — a system prompt that expects multiple concerns and expects one final answer is enough, and the existing loop takes care of the rest.</p>
-
-<h2 id="a-handoff-a-human-can-actually-use">A handoff a human can actually use</h2>
-
-<p>Not every case ends with a tool result. Sometimes the agent hits a wall — an order that isn’t in the system, a request outside its authority — and the right move is to stop and hand the case to a person. What matters at that point is what the handoff actually contains.</p>
-
-<p>A human picking up an escalated case usually doesn’t get the conversation transcript. They get whatever fields the escalation tool was called with. If those fields are vague — “customer has a problem, please help” — the human has to start the investigation from zero, which defeats the entire point of escalating a case the bot already partly worked through.</p>
-
-<p><code class="language-plaintext highlighter-rouge">escalate_to_human</code> is written so that a vague handoff isn’t even possible, using the same tool schema every other tool in the project already uses — this time with required fields:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="s">"escalate_to_human"</span><span class="p">:</span> <span class="p">{</span>
-    <span class="p">...</span>
-    <span class="s">"input_schema"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s">"type"</span><span class="p">:</span> <span class="s">"object"</span><span class="p">,</span>
-        <span class="s">"properties"</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s">"customer_id"</span><span class="p">:</span> <span class="p">{</span><span class="s">"type"</span><span class="p">:</span> <span class="s">"string"</span><span class="p">},</span>
-            <span class="s">"root_cause"</span><span class="p">:</span> <span class="p">{</span><span class="s">"type"</span><span class="p">:</span> <span class="s">"string"</span><span class="p">},</span>
-            <span class="s">"recommended_action"</span><span class="p">:</span> <span class="p">{</span><span class="s">"type"</span><span class="p">:</span> <span class="s">"string"</span><span class="p">},</span>
-            <span class="s">"refund_amount"</span><span class="p">:</span> <span class="p">{</span><span class="s">"type"</span><span class="p">:</span> <span class="s">"number"</span><span class="p">},</span>
-        <span class="p">},</span>
-        <span class="s">"required"</span><span class="p">:</span> <span class="p">[</span><span class="s">"customer_id"</span><span class="p">,</span> <span class="s">"root_cause"</span><span class="p">,</span> <span class="s">"recommended_action"</span><span class="p">],</span>
-    <span class="p">},</span>
-<span class="p">},</span>
-</code></pre></div></div>
-
-<p><code class="language-plaintext highlighter-rouge">customer_id</code>, <code class="language-plaintext highlighter-rouge">root_cause</code>, and <code class="language-plaintext highlighter-rouge">recommended_action</code> are required — the model can’t call this tool without supplying them, because a tool call missing a required field isn’t a valid call in the first place. <code class="language-plaintext highlighter-rouge">refund_amount</code> stays optional, since plenty of escalations don’t have a dollar figure attached yet — the “order isn’t even in the system” case in the demo is exactly that. When the tool runs, it prints exactly what a human needs to start working: who the customer is, why this needs a person, and what the agent already thinks should happen next.</p>
-
-<h2 id="critical-design-decisions">Critical design decisions</h2>
-
-<ul>
-  <li><strong>Enforcement lives in the tool, not the prompt</strong>: <code class="language-plaintext highlighter-rouge">process_refund</code> checks its own prerequisite before doing anything else. A system prompt can guide; only code sitting in the execution path can guarantee.</li>
-  <li><strong>Test the gate without the model</strong>: calling a protected tool directly, the way <code class="language-plaintext highlighter-rouge">demo_prerequisite_gate()</code> does, is the fastest way to prove a gate holds no matter what any model decides to do.</li>
-  <li><strong>Decomposition doesn’t need new code</strong>: parallel tool calls already exist in the loop from Part 1. A multi-concern message is handled by the same mechanism Part 3 used for parallel subagent spawning — just aimed at ordinary tools this time.</li>
-  <li><strong>Required fields make a handoff complete by construction</strong>: putting <code class="language-plaintext highlighter-rouge">customer_id</code>, <code class="language-plaintext highlighter-rouge">root_cause</code>, and <code class="language-plaintext highlighter-rouge">recommended_action</code> in the schema’s <code class="language-plaintext highlighter-rouge">required</code> list means an incomplete handoff isn’t a call the model can make — not just a call it’s told not to make.</li>
-  <li><strong>Optional fields for what isn’t always known yet</strong>: <code class="language-plaintext highlighter-rouge">refund_amount</code> stays optional because forcing a number into every escalation would push the model to guess one it doesn’t actually have.</li>
-</ul>
-
-<h2 id="consequences">Consequences</h2>
-
-<ul>
-  <li><strong>A prompt-only rule protecting a financial step</strong> -&gt; a non-zero fraction of conversations skip it, close to the 12% figure in the exam guide’s own sample question. The instruction isn’t wrong; it just isn’t a guarantee.</li>
-  <li><strong>No gate at all</strong> -&gt; the failure only shows up in production logs, after the wrong account has already been refunded, instead of failing loudly the moment it happens.</li>
-  <li><strong>Sequential-only concern handling</strong> -&gt; a two-part request pays for two round trips it didn’t need, the same latency cost Part 3 covered for subagents, just showing up here in an ordinary support conversation.</li>
-  <li><strong>Optional or missing fields on an escalation tool</strong> -&gt; a human agent picks up a case with half the picture, and ends up re-doing the investigation the bot already did, which is the entire cost escalation was supposed to save.</li>
-</ul>
-
-<p>Enforcement and handoff aren’t really new ideas by themselves. They’re the same lesson from Part 1 — that a loop has to check something for certain instead of hoping the model got it right — applied to two new places: a gate between two tool calls, and a schema on the last one before a person takes over.</p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[Why a prompt instruction alone can't guarantee a critical step happens in order - a programmatic prerequisite gate in process_refund, testing that gate without a model in the loop, handling multi-concern messages with parallel tool calls, and required fields that make an escalation to a human complete by construction.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/multi-step-workflows.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/multi-step-workflows.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<p>Interception and normalization are really the same idea pointed in two directions: a layer between the model and a tool that gets to see every call and every result before anyone else does, and can act on what it sees without either side needing to know it’s there.</p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[Why a policy rule belongs in a hook instead of inside the tool it governs - PreToolUse interception that blocks a call before it runs, PostToolUse normalization that reshapes a tool's result before the model reads it, testing a hook without a model in the loop, and why returning None means no objection rather than nothing happened.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/agent-sdk-hooks.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/agent-sdk-hooks.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>

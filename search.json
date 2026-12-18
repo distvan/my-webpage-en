@@ -2,6 +2,16 @@
 
 {
 "category": "AI",
+"title": "12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices",
+"description": "A follow-up to “The LLM Is the Easy Part”. I measured my invoice agent at sca...",
+"url": "/blog/ai-invoice-agent-1000-invoices.html",
+"image": "/assets/images/articles/invoice-agent-1000-invoices.svg",
+"author": "Istvan Dobrentei"
+}
+,
+
+{
+"category": "AI",
 "title": "The LLM Is the Easy Part: Where Agent Safety Really Comes From",
 "description": "A small project after the DeepLearning.AI course “Agent Harness Engineering”:...",
 "url": "/blog/ai-invoice-agent-harness.html",
