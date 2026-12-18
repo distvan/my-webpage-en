@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://www.en.dobrenteiistvan.hu/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.en.dobrenteiistvan.hu/" rel="alternate" type="text/html" /><updated>2026-12-18T15:47:55+00:00</updated><id>https://www.en.dobrenteiistvan.hu/feed.xml</id><title type="html">Döbrentei István</title><subtitle>Döbrentei István oldala</subtitle><entry><title type="html">12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices.html" rel="alternate" type="text/html" title="12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices" /><published>2026-12-18T00:00:00+00:00</published><updated>2026-12-18T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices.html"><![CDATA[<p><em>A follow-up to “The LLM Is the Easy Part”. I measured my invoice agent at scale, found a real hole that twelve test
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://www.en.dobrenteiistvan.hu/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.en.dobrenteiistvan.hu/" rel="alternate" type="text/html" /><updated>2026-12-18T16:39:27+00:00</updated><id>https://www.en.dobrenteiistvan.hu/feed.xml</id><title type="html">Döbrentei István</title><subtitle>Döbrentei István oldala</subtitle><entry><title type="html">12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices.html" rel="alternate" type="text/html" title="12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices" /><published>2026-12-18T00:00:00+00:00</published><updated>2026-12-18T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices.html"><![CDATA[<p><em>A follow-up to “The LLM Is the Easy Part”. I measured my invoice agent at scale, found a real hole that twelve test
 invoices never showed, fixed it, and measured again.</em></p>
 
 <hr />
@@ -259,7 +259,188 @@ are mine. Claude helped me turn my notes into English text, review it, and check
 AI deliberately where it helps me, and I check and own the result. The 1000 invoices taught me the same thing: trust
 what you measure, not what the model says.</p>
 
-<p><em>All suppliers and invoices are fictional.</em></p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[A follow-up to “The LLM Is the Easy Part”. I measured my invoice agent at scale, found a real hole that twelve test invoices never showed, fixed it, and measured again.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/invoice-agent-1000-invoices.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/invoice-agent-1000-invoices.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">The LLM Is the Easy Part: Where Agent Safety Really Comes From</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html" rel="alternate" type="text/html" title="The LLM Is the Easy Part: Where Agent Safety Really Comes From" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html"><![CDATA[<p><em>A small project after the DeepLearning.AI course “Agent Harness Engineering”: an AI agent that sorts invoices, built
+<p><em>All suppliers and invoices are fictional.</em></p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[A follow-up to “The LLM Is the Easy Part”. I measured my invoice agent at scale, found a real hole that twelve test invoices never showed, fixed it, and measured again.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/invoice-agent-1000-invoices.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/invoice-agent-1000-invoices.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Clients Buy Outcomes. Outcomes Need Numbers.</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-outcomes-need-numbers.html" rel="alternate" type="text/html" title="Clients Buy Outcomes. Outcomes Need Numbers." /><published>2026-12-18T00:00:00+00:00</published><updated>2026-12-18T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-outcomes-need-numbers</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-outcomes-need-numbers.html"><![CDATA[<p><em>This is a follow-up to my two articles about my invoice agent. There is no code this time. I want to look
+at what my measurements mean when you sell and deliver AI work.</em></p>
+
+<hr />
+
+<p><strong>TL;DR</strong></p>
+
+<ul>
+  <li>I see more and more companies that don’t want to pay for hours. They want a result, a price, and a partner who
+promises both.</li>
+  <li>With AI work, past projects don’t give enough confidence. The proof is a measurement.</li>
+  <li>My invoice tests gave me the three numbers a promise needs: <strong>safety</strong> (0 wrong automatic filings in 1000
+invoices, 95% upper bound 0.30%), <strong>automation</strong> (70–73% of all invoices, 91–94% of those that could be
+automated) and <strong>cost</strong> (an estimated $0.0006 per invoice with the cheaper model).</li>
+  <li>Measuring is fast: one run of 1000 invoices took 1.5–2 hours and cost less than a dollar with the cheaper model.</li>
+  <li>If you sell AI work, bring these numbers. If you buy AI work, ask for them.</li>
+</ul>
+
+<hr />
+
+<h2 id="the-question-is-changing">The question is changing</h2>
+
+<p>For a long time, the main question in a software project was: “How many people, and for how long?” Most of the risk
+was on the client’s side. If the work took longer, the client paid more.</p>
+
+<p>I see this changing. More and more, clients ask what they will get and what it will cost, not how many hours it takes.
+And they expect AI to be part of the work from the start. Put these together and the risk moves to the company that
+delivers. If you promise “most invoices processed automatically, for a fixed price per invoice”, you pay for every
+invoice that goes wrong.</p>
+
+<p>So the real question is: <strong>how do you know what you can promise?</strong></p>
+
+<h2 id="what-a-demo-proves">What a demo proves</h2>
+
+<p>Normally, a client trusts a partner because of its past projects: “They did this before, they can do it again.” With
+AI work, this is not enough. A team can have a great history with web systems and still have no idea how often a
+model will be wrong on <em>this</em> client’s invoices. Here, the proof has to be a measurement.</p>
+
+<p>In my <a href="/blog/ai-invoice-agent-harness.html">first article</a>,
+I built an agent that reads supplier invoices, extracts the values (supplier, date, amount, and so on) and either
+files the invoice automatically or sends it to a person. It sorted 12 out of 12 test invoices correctly. It looked
+like something I could sell. It wasn’t. With 12 cases and no errors, the honest statement is: with 95% confidence,
+the error rate is below about <strong>22%</strong>. Nobody would sign a contract on that.</p>
+
+<p>So in my <a href="/blog/ai-invoice-agent-1000-invoices.html">second article</a>, I tested the
+agent on 1000 generated invoices. That test found a real bug: both models filed the same invoice under the wrong
+supplier, and my code let it through, because it never checked the supplier name. With twelve invoices, it was very
+unlikely to show up. A client might have found it in production.</p>
+
+<h2 id="the-three-numbers-a-promise-needs">The three numbers a promise needs</h2>
+
+<p>After the fix, I ran the same 1000 invoices again with both models, Claude Sonnet 5.5 and the cheaper Claude Haiku
+5.5, and then a new set of 1000 with Haiku. In the end I had three separate numbers. Each one answers a different
+part of a promise.</p>
+
+<p><strong>1. Safety: what can go wrong, and how often?</strong></p>
+
+<p>Zero wrong automatic filings, with a 95% upper bound of 0.30% of all invoices. This is the number that lets you say
+“we take responsibility for what the system files on its own”. Without it, every promise is a guess.</p>
+
+<p><strong>2. Automation: how much work really happens without a person?</strong></p>
+
+<p>70–73% of all invoices. If I count only the invoices that <em>could</em> be filed automatically, it was 91% with Claude Haiku
+5.5 and 94% with Claude Sonnet 5.5 (in my second article I called this “efficiency”). The difference comes from my
+test set: it had a lot of edge cases and attacks on purpose, and many of those have to go to a person. Automation is
+what the client pays for, so a promise has to say clearly which number it means.</p>
+
+<p><strong>3. Cost: how much does one invoice cost?</strong></p>
+
+<p>About $0.61 per 1000 invoices with Haiku and about $9.70 with Sonnet (estimated from the token logs). A price per
+invoice can start here, instead of a price per hour. And the model is the cheap part: every invoice that goes to a
+person costs much more.</p>
+
+<p><strong>And measuring is fast.</strong> One run of 1000 invoices took 1.5–2 hours with Haiku and about 2.5 hours with Sonnet. To be
+honest, building the invoice generator and the evaluation took me a few days of work. But I did it once. Now I can
+run it again after every change or with every new model.</p>
+
+<h2 id="say-it-in-the-clients-numbers">Say it in the client’s numbers</h2>
+
+<p>A client does not think in upper bounds. They think in invoices, hours and money. So it is worth translating. Here is
+an example with my test rates and an example volume of 10,000 invoices a month:</p>
+
+<ul>
+  <li><strong>Less manual work:</strong> about 7,000 of them are filed without a person. If one invoice takes 4 minutes by hand
+(my assumption, not a measurement), that is about 470 hours of manual work saved a month.</li>
+  <li><strong>Model cost:</strong> about $6 a month with Haiku.</li>
+  <li><strong>Errors to plan for:</strong> the measured rate was zero, and with 95% confidence the real rate is below 0.30%. So plan
+for up to about 30 wrong automatic filings a month on average (0.30% of 10,000), if real invoices behave like my
+test set. The real number is probably lower, but single months vary.</li>
+</ul>
+
+<p>These are not real client numbers. My test set had many more attacks than real life, so real automation could be
+higher or lower, and so could the error rate. That is why the first step with a client is always the same: measure
+on <em>their</em> invoices before you promise anything.</p>
+
+<h2 id="risks-and-what-i-do-about-them">Risks, and what I do about them</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Risk</th>
+      <th>What I do about it</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The model gives a wrong value and the invoice is filed automatically</td>
+      <td>My code checks the supplier, date, amount, currency and invoice number against the invoice text, and the category against the supplier list. Measured: 0 in 1000, bound 0.30%. Known gap: the supplier check only looks for the name somewhere in the text, not where it is</td>
+    </tr>
+    <tr>
+      <td>The model behaves differently than expected</td>
+      <td>Rules in my code decide whether an invoice is filed automatically or goes to a person, not the model</td>
+    </tr>
+    <tr>
+      <td>The model is not available</td>
+      <td>Every failed invoice goes to a person (this happened in my test, when my API credit ran out). Still to do: stop the run instead</td>
+    </tr>
+    <tr>
+      <td>A fake invoice with a known supplier’s name</td>
+      <td>Not tested. This is still an open problem</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>On one invoice, both models misread a look-alike supplier name in the same way, most likely because of a line break.
+After my fix, the check in my code stopped it (the details are in my second article). <strong>The model decides how much is
+automated and what it costs. My code decides how safe it is.</strong></p>
+
+<p>The upper bound is also useful for pricing. A guarantee like “we pay for fixing every wrong automatic filing” sounds
+risky. But if you know the upper bound, you can make a careful estimate of what this guarantee could cost you on
+average, on invoices like the ones you measured. So the bound is not only a statistic. It is a number you can put into
+the deal.</p>
+
+<h2 id="what-this-does-not-prove">What this does not prove</h2>
+
+<p>Saying openly what your numbers don’t show is not a weakness. It is part of why people can trust the rest.</p>
+
+<ul>
+  <li>My numbers come from <strong>generated invoices</strong>, not from a real company.</li>
+  <li>This is my own portfolio project, not a client project. I want to show how the measurement works, not a production
+result.</li>
+  <li>The attack group was smaller (213 invoices), so its bound is weaker: 1.40% instead of 0.30%.</li>
+  <li>The supplier check only looks for the name somewhere in the text, so a supplier name planted somewhere else in the
+invoice could still get through.</li>
+  <li>Invoice fraud was not part of the test.</li>
+</ul>
+
+<h2 id="if-you-buy-ai-work-ask-for-these-three-numbers">If you buy AI work, ask for these three numbers</h2>
+
+<p>If you are on the client side, you can ask any AI partner for the same numbers, measured on your data before
+go-live:</p>
+
+<ol>
+  <li>How many wrong automatic decisions should we expect, with an upper bound?</li>
+  <li>What share of all cases is automated, and what goes to a person?</li>
+  <li>What does one case cost, and what happens when the model is not available?</li>
+</ol>
+
+<p>A partner who has measured can answer these. And there is one more benefit: with these numbers, you can easily
+explain to your own management why you chose that partner. “They measured it, and here are the results” is much
+stronger than “the demo looked good”.</p>
+
+<h2 id="what-i-take-away-from-this">What I take away from this</h2>
+
+<ol>
+  <li><strong>Bring proof, not promises.</strong> With AI work, the proof is a measurement, not only a demo or a reference.</li>
+  <li><strong>Keep safety, automation and cost separate.</strong> Each one answers a different part of the promise.</li>
+  <li><strong>Say it in the client’s numbers.</strong> Invoices, hours and money, not percentages alone.</li>
+  <li><strong>Name the risks openly.</strong> It builds more trust than hiding them.</li>
+  <li><strong>Put the safety in your own code.</strong> Models change. Your promise shouldn’t.</li>
+</ol>
+
+<p>The code, the invoice generator and all the reports are public:
+<strong><a href="https://github.com/distvan/invoice-triage-agent">github.com/distvan/invoice-triage-agent</a></strong></p>
+
+<h2 id="how-i-wrote-this">How I wrote this</h2>
+
+<p>I wrote this article with the help of Claude (Anthropic). The idea, the project, the measurements and the conclusions
+are mine. Claude helped me turn my notes into English text and check the numbers against my reports. I use AI on
+purpose where it helps me, and I check the result and take responsibility for it.</p>
+
+<p><em>All suppliers and invoices are fictional.</em></p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[This is a follow-up to my two articles about my invoice agent. There is no code this time. I want to look at what my measurements mean when you sell and deliver AI work.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/ai-outcomes-need-numbers.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/ai-outcomes-need-numbers.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">The LLM Is the Easy Part: Where Agent Safety Really Comes From</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html" rel="alternate" type="text/html" title="The LLM Is the Easy Part: Where Agent Safety Really Comes From" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-harness.html"><![CDATA[<p><em>A small project after the DeepLearning.AI course “Agent Harness Engineering”: an AI agent that sorts invoices, built
 with the open-source OpenWorker Harness SDK.</em></p>
 
 <hr />
@@ -1553,135 +1734,4 @@ that only one thread at a time can execute the critical section...
   <li><strong>An integration pass fed summaries instead of full findings</strong> -&gt; the one thing it exists to catch — inconsistency between files — is exactly what a summary is most likely to smooth over.</li>
 </ul>
 
-<p>The two patterns aren’t competitors. A production review pipeline can run prompt chaining for the parts of the job that are genuinely predictable, and drop into dynamic decomposition the moment a step’s next move actually depends on what it just found.</p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[Prompt chaining versus dynamic decomposition - a fixed per-file review pipeline that avoids attention dilution, an integration pass that catches cross-file drift no single review can, an agentic loop that decides its own step count while exploring an unfamiliar codebase, and how the shape of the problem tells you which pattern fits.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/task-decomposition-strategies.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/task-decomposition-strategies.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Agent SDK Hooks</title><link href="https://www.en.dobrenteiistvan.hu/blog/agent-sdk-hooks.html" rel="alternate" type="text/html" title="Agent SDK Hooks" /><published>2026-08-04T00:00:00+00:00</published><updated>2026-08-04T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/agent-sdk-hooks</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/agent-sdk-hooks.html"><![CDATA[<p><em>Part 5 · Domain 1, Task 1.5 - Agent SDK hooks for tool call interception and data normalization</em></p>
-
-<h2 id="picking-up-where-part-4-left-off">Picking up where Part 4 left off</h2>
-
-<p>Part 4 built a prerequisite gate straight into <code class="language-plaintext highlighter-rouge">process_refund</code>’s own code, and closed with a promise: the Agent SDK has a dedicated mechanism for this same kind of check, called hooks, and they deserved their own part. This is that part.</p>
-
-<p>The objective for Task 1.5 asks about two things that sound different but solve the same underlying problem — a tool result or a tool call passing through untouched when it shouldn’t. The first is interception: stopping a tool call before it runs, the way Part 4’s gate stopped an unverified refund. The second is normalization: cleaning up a tool’s result after it runs, before the model ever reads it. Both are described as hooks — <code class="language-plaintext highlighter-rouge">PreToolUse</code> for the first, <code class="language-plaintext highlighter-rouge">PostToolUse</code> for the second — and both exist so that a rule doesn’t have to live inside the tool it applies to, or inside the model’s head.</p>
-
-<p>The example keeps the same three tools this agent actually uses on a given case — <code class="language-plaintext highlighter-rouge">lookup_order</code>, <code class="language-plaintext highlighter-rouge">process_refund</code>, <code class="language-plaintext highlighter-rouge">escalate_to_human</code> — but drops Part 4’s customer-verification step. That step is real and worth keeping in a production agent, but it’s a different lesson (a prerequisite gate, not a hook), and dragging it along here would only add a <code class="language-plaintext highlighter-rouge">customer_id</code> to thread through every function without teaching anything new about hooks. What’s left is small enough to hold in your head in one read: two tools that do real work, one that hands a case to a person, and two hooks watching the traffic between the model and all three.</p>
-
-<h2 id="two-hook-points-in-one-loop">Two hook points in one loop</h2>
-
-<p>Every part so far reused the same agentic loop, with small additions each time. This part’s addition is two lists of functions the loop consults on every tool call: <code class="language-plaintext highlighter-rouge">pre_tool_hooks</code>, checked before the real tool runs, and <code class="language-plaintext highlighter-rouge">post_tool_hooks</code>, checked after:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">calls</span><span class="p">:</span>
-    <span class="n">blocked</span> <span class="o">=</span> <span class="bp">None</span>
-    <span class="k">for</span> <span class="n">hook</span> <span class="ow">in</span> <span class="n">pre_tool_hooks</span><span class="p">:</span>
-        <span class="n">blocked</span> <span class="o">=</span> <span class="n">hook</span><span class="p">(</span><span class="n">block</span><span class="p">.</span><span class="n">name</span><span class="p">,</span> <span class="n">block</span><span class="p">.</span><span class="nb">input</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">blocked</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">None</span><span class="p">:</span>
-            <span class="k">break</span>
-
-    <span class="k">if</span> <span class="n">blocked</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">None</span><span class="p">:</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">blocked</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">tool_impls</span><span class="p">[</span><span class="n">block</span><span class="p">.</span><span class="n">name</span><span class="p">](</span><span class="o">**</span><span class="n">block</span><span class="p">.</span><span class="nb">input</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">hook</span> <span class="ow">in</span> <span class="n">post_tool_hooks</span><span class="p">:</span>
-            <span class="n">result</span> <span class="o">=</span> <span class="n">hook</span><span class="p">(</span><span class="n">block</span><span class="p">.</span><span class="n">name</span><span class="p">,</span> <span class="n">block</span><span class="p">.</span><span class="nb">input</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
-</code></pre></div></div>
-
-<p>A pre-tool hook takes the tool’s name and its input, and returns either <code class="language-plaintext highlighter-rouge">None</code> — “no objection, proceed” — or a string that replaces the entire call. When that happens, <code class="language-plaintext highlighter-rouge">tool_impls[block.name]</code> never runs at all. A post-tool hook takes the name, the input, and whatever the tool actually returned, and hands back a (possibly rewritten) result. This is a hand-rolled stand-in for what the real Agent SDK calls <code class="language-plaintext highlighter-rouge">PreToolUse</code> and <code class="language-plaintext highlighter-rouge">PostToolUse</code>, small enough to read in one pass, but it draws the exact same line: interception happens before the call, normalization happens after it.</p>
-
-<p>You can find the full file on <a href="https://github.com/distvan/claude-exam-objectives/blob/master/1.5%20Agent%20SDK%20hooks/agent_sdk_hooks_minimal.py">GitHub</a>. A <a href="https://github.com/distvan/claude-exam-objectives/blob/master/1.5%20Agent%20SDK%20hooks/agent_sdk_hooks_minimal.php">PHP port</a> is available too, built the same way as the earlier parts.</p>
-
-<h2 id="blocking-a-call-the-tool-never-sees">Blocking a call the tool never sees</h2>
-
-<p>In this example, <code class="language-plaintext highlighter-rouge">process_refund</code> itself contains no policy logic at all — no threshold, no check of any kind. It trusts its inputs and does the one thing it’s for:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">process_refund</span><span class="p">(</span><span class="n">order_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">order_id</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ORDERS</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s">"ERROR: order </span><span class="si">{</span><span class="n">order_id</span><span class="si">}</span><span class="s"> not found. retryable=false"</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s">"Refunded $</span><span class="si">{</span><span class="n">amount</span><span class="si">:</span><span class="p">.</span><span class="mi">2</span><span class="n">f</span><span class="si">}</span><span class="s"> for order </span><span class="si">{</span><span class="n">order_id</span><span class="si">}</span><span class="s">."</span>
-</code></pre></div></div>
-
-<p>Every bit of the $500 rule lives somewhere else entirely, in a hook that <code class="language-plaintext highlighter-rouge">process_refund</code> never calls and doesn’t know exists:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">REFUND_THRESHOLD</span> <span class="o">=</span> <span class="mf">500.00</span>
-
-<span class="k">def</span> <span class="nf">block_large_refunds</span><span class="p">(</span><span class="n">tool_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tool_input</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="bp">None</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">tool_name</span> <span class="o">!=</span> <span class="s">"process_refund"</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">None</span>
-    <span class="n">amount</span> <span class="o">=</span> <span class="n">tool_input</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"amount"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="n">REFUND_THRESHOLD</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">None</span>
-    <span class="k">return</span> <span class="p">(</span>
-        <span class="sa">f</span><span class="s">"BLOCKED by policy hook: a refund of $</span><span class="si">{</span><span class="n">amount</span><span class="si">:</span><span class="p">.</span><span class="mi">2</span><span class="n">f</span><span class="si">}</span><span class="s"> exceeds the "</span>
-        <span class="sa">f</span><span class="s">"$</span><span class="si">{</span><span class="n">REFUND_THRESHOLD</span><span class="si">:</span><span class="p">.</span><span class="mi">2</span><span class="n">f</span><span class="si">}</span><span class="s"> threshold this agent may approve on its "</span>
-        <span class="s">"own. Call escalate_to_human instead."</span>
-    <span class="p">)</span>
-</code></pre></div></div>
-
-<p><code class="language-plaintext highlighter-rouge">block_large_refunds</code> reads <code class="language-plaintext highlighter-rouge">tool_name</code> and <code class="language-plaintext highlighter-rouge">tool_input</code> the same way every hook does — it has no special access to <code class="language-plaintext highlighter-rouge">process_refund</code>’s internals, because there’s nothing there to access. Compare that to Part 4’s gate, which lived inside <code class="language-plaintext highlighter-rouge">process_refund</code> itself: a check written that way only ever protects the one tool it’s written into, and changing the rule means editing that tool’s code. A hook sits one layer above every tool call instead, so raising the threshold to $750, or adding a second rule for a completely different tool, never touches <code class="language-plaintext highlighter-rouge">process_refund</code> at all.</p>
-
-<p><code class="language-plaintext highlighter-rouge">demo_hook_without_model()</code> proves this the same way Part 4’s gate demo did — by calling the hook directly, with no model and no loop involved:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">demo_hook_without_model</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="bp">None</span><span class="p">:</span>
-    <span class="n">big</span> <span class="o">=</span> <span class="p">{</span><span class="s">"order_id"</span><span class="p">:</span> <span class="s">"A123"</span><span class="p">,</span> <span class="s">"amount"</span><span class="p">:</span> <span class="mf">900.00</span><span class="p">}</span>
-    <span class="n">small</span> <span class="o">=</span> <span class="p">{</span><span class="s">"order_id"</span><span class="p">:</span> <span class="s">"A123"</span><span class="p">,</span> <span class="s">"amount"</span><span class="p">:</span> <span class="mf">40.00</span><span class="p">}</span>
-    <span class="k">print</span><span class="p">(</span><span class="s">"large refund:"</span><span class="p">,</span> <span class="n">block_large_refunds</span><span class="p">(</span><span class="s">"process_refund"</span><span class="p">,</span> <span class="n">big</span><span class="p">))</span>
-    <span class="k">print</span><span class="p">(</span><span class="s">"small refund:"</span><span class="p">,</span> <span class="n">block_large_refunds</span><span class="p">(</span><span class="s">"process_refund"</span><span class="p">,</span> <span class="n">small</span><span class="p">))</span>
-    <span class="k">print</span><span class="p">(</span><span class="s">"different tool:"</span><span class="p">,</span> <span class="n">block_large_refunds</span><span class="p">(</span><span class="s">"lookup_order"</span><span class="p">,</span> <span class="n">big</span><span class="p">))</span>
-</code></pre></div></div>
-
-<p>The $900 request comes back blocked. The $40 request and the unrelated <code class="language-plaintext highlighter-rouge">lookup_order</code> call both come back <code class="language-plaintext highlighter-rouge">None</code> — the hook only ever has an opinion about <code class="language-plaintext highlighter-rouge">process_refund</code> calls above its threshold, and stays out of the way for everything else.</p>
-
-<p>For comparison, the example project also keeps the prompt-only version of this exact rule around, the same way Part 4 did:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">PROMPT_ONLY_REFUND_POLICY</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s">"Never approve a refund over $500 on your own — always escalate "</span>
-    <span class="s">"those to a human agent instead of calling process_refund."</span>
-<span class="p">)</span>
-</code></pre></div></div>
-
-<p>This sentence would genuinely help, most of the time — the same as Part 4’s prompt-only version helped, most of the time. It has the same ceiling, too: nothing forces the model to reread it before every single refund decision, and a threshold that protects money deserves better than “most of the time.”</p>
-
-<h2 id="one-shape-out-of-two-backends">One shape out of two backends</h2>
-
-<p>The second hook solves a different problem. <code class="language-plaintext highlighter-rouge">lookup_order</code> in this example pulls from two backends that describe an order differently — a legacy system using a numeric status code and a Unix timestamp, and a modern one using a status word and an ISO 8601 date:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">ORDERS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s">"A123"</span><span class="p">:</span> <span class="p">{</span><span class="s">"status_code"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s">"shipped_at_unix"</span><span class="p">:</span> <span class="mi">1750000000</span><span class="p">,</span> <span class="p">...},</span>   <span class="c1"># legacy backend
-</span>    <span class="s">"B456"</span><span class="p">:</span> <span class="p">{</span><span class="s">"status"</span><span class="p">:</span> <span class="s">"delivered"</span><span class="p">,</span> <span class="s">"shipped_at_iso"</span><span class="p">:</span> <span class="s">"2025-06-20T10:00:00Z"</span><span class="p">,</span> <span class="p">...},</span>  <span class="c1"># modern backend
-</span><span class="p">}</span>
-</code></pre></div></div>
-
-<p>Nothing about which backend answers is under the model’s control, and nothing about it should have to be. Without a hook, the model would have to learn both shapes, recognize which one it’s looking at on every single order, and hope it never confuses <code class="language-plaintext highlighter-rouge">2</code> for “delivered” with <code class="language-plaintext highlighter-rouge">2</code> meaning something else in a different response. A <code class="language-plaintext highlighter-rouge">PostToolUse</code> hook removes that entirely by converting both shapes into one, before either ever reaches the model:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">normalize_order_result</span><span class="p">(</span><span class="n">tool_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tool_input</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="n">raw_result</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">tool_name</span> <span class="o">!=</span> <span class="s">"lookup_order"</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">raw_result</span><span class="p">.</span><span class="n">startswith</span><span class="p">(</span><span class="s">"{"</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">raw_result</span>
-
-    <span class="n">order</span> <span class="o">=</span> <span class="n">json</span><span class="p">.</span><span class="n">loads</span><span class="p">(</span><span class="n">raw_result</span><span class="p">)</span>
-    <span class="k">if</span> <span class="s">"status_code"</span> <span class="ow">in</span> <span class="n">order</span><span class="p">:</span>
-        <span class="n">status</span> <span class="o">=</span> <span class="n">STATUS_CODE_MAP</span><span class="p">[</span><span class="n">order</span><span class="p">[</span><span class="s">"status_code"</span><span class="p">]]</span>
-        <span class="n">date</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">.</span><span class="n">fromtimestamp</span><span class="p">(</span><span class="n">order</span><span class="p">[</span><span class="s">"shipped_at_unix"</span><span class="p">],</span> <span class="n">tz</span><span class="o">=</span><span class="n">timezone</span><span class="p">.</span><span class="n">utc</span><span class="p">).</span><span class="n">date</span><span class="p">().</span><span class="n">isoformat</span><span class="p">()</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">status</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s">"status"</span><span class="p">]</span>
-        <span class="n">date</span> <span class="o">=</span> <span class="n">order</span><span class="p">[</span><span class="s">"shipped_at_iso"</span><span class="p">][:</span><span class="mi">10</span><span class="p">]</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="s">"status=</span><span class="si">{</span><span class="n">status</span><span class="si">}</span><span class="s"> date=</span><span class="si">{</span><span class="n">date</span><span class="si">}</span><span class="s"> amount=$</span><span class="si">{</span><span class="n">order</span><span class="p">[</span><span class="s">'amount'</span><span class="p">]</span><span class="si">:</span><span class="p">.</span><span class="mi">2</span><span class="n">f</span><span class="si">}</span><span class="s">"</span>
-</code></pre></div></div>
-
-<p><code class="language-plaintext highlighter-rouge">demo_normalization()</code> runs both raw results through this hook and prints them side by side. Both come out as <code class="language-plaintext highlighter-rouge">status=delivered date=... amount=$...</code> — same three fields, same format, regardless of which backend produced the original response. The error strings <code class="language-plaintext highlighter-rouge">lookup_order</code> returns for a missing order pass straight through untouched, since they don’t start with <code class="language-plaintext highlighter-rouge">{</code>; a hook that tries to normalize everything indiscriminately usually ends up breaking the one shape it wasn’t expecting.</p>
-
-<h2 id="critical-design-decisions">Critical design decisions</h2>
-
-<ul>
-  <li><strong>Interception happens before the tool runs, normalization after</strong>: a <code class="language-plaintext highlighter-rouge">PreToolUse</code> hook can stop a call outright; a <code class="language-plaintext highlighter-rouge">PostToolUse</code> hook only ever gets to reshape a result the tool already produced.</li>
-  <li><strong>A hook doesn’t require touching the tool it governs</strong>: <code class="language-plaintext highlighter-rouge">block_large_refunds</code> never edits <code class="language-plaintext highlighter-rouge">process_refund</code>, and <code class="language-plaintext highlighter-rouge">process_refund</code> never mentions the threshold. That decoupling is the whole reason to reach for a hook instead of another in-function check.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">None</code> means “no objection,” not “nothing happened”</strong>: a pre-tool hook has to actively return a replacement to block anything. Anything it doesn’t recognize passes straight through.</li>
-  <li><strong>Test a hook the same way you test a gate</strong>: <code class="language-plaintext highlighter-rouge">demo_hook_without_model()</code> calls <code class="language-plaintext highlighter-rouge">block_large_refunds</code> directly, no model or loop required, for the same reason Part 4 tested its gate that way — the guarantee shouldn’t depend on the model cooperating.</li>
-  <li><strong>Normalize only what you recognize</strong>: <code class="language-plaintext highlighter-rouge">normalize_order_result</code> checks the shape of what it received before touching it, so error strings and anything unexpected pass through unchanged instead of crashing on a shape the hook wasn’t written for.</li>
-</ul>
-
-<h2 id="consequences">Consequences</h2>
-
-<ul>
-  <li><strong>A business rule written inside one tool</strong> -&gt; protecting a second tool with the same rule means copying the check, and every copy can drift out of sync with the others. A hook that inspects <code class="language-plaintext highlighter-rouge">tool_name</code> applies the same rule everywhere it’s registered, from one place.</li>
-  <li><strong>A prompt-only threshold on a financial operation</strong> -&gt; the same non-zero failure rate Part 4 described, just applied to a dollar amount instead of an identity check.</li>
-  <li><strong>No normalization hook, two backends, one model</strong> -&gt; the model has to hold both formats in its head and guess correctly every time, and a status code that means one thing in one response can silently mean something else if a third backend joins later with its own numbering.</li>
-  <li><strong>A hook that transforms without checking the shape first</strong> -&gt; the moment an error string or an unexpected format reaches it, it either crashes or silently mangles something it was never meant to touch.</li>
-</ul>
-
-<p>Interception and normalization are really the same idea pointed in two directions: a layer between the model and a tool that gets to see every call and every result before anyone else does, and can act on what it sees without either side needing to know it’s there.</p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[Why a policy rule belongs in a hook instead of inside the tool it governs - PreToolUse interception that blocks a call before it runs, PostToolUse normalization that reshapes a tool's result before the model reads it, testing a hook without a model in the loop, and why returning None means no objection rather than nothing happened.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/agent-sdk-hooks.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/agent-sdk-hooks.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<p>The two patterns aren’t competitors. A production review pipeline can run prompt chaining for the parts of the job that are genuinely predictable, and drop into dynamic decomposition the moment a step’s next move actually depends on what it just found.</p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[Prompt chaining versus dynamic decomposition - a fixed per-file review pipeline that avoids attention dilution, an integration pass that catches cross-file drift no single review can, an agentic loop that decides its own step count while exploring an unfamiliar codebase, and how the shape of the problem tells you which pattern fits.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/task-decomposition-strategies.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/task-decomposition-strategies.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>

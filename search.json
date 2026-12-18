@@ -2,6 +2,16 @@
 
 {
 "category": "AI",
+"title": "Clients Buy Outcomes. Outcomes Need Numbers.",
+"description": "This is a follow-up to my two articles about my invoice agent. There is no co...",
+"url": "/blog/ai-outcomes-need-numbers.html",
+"image": "/assets/images/articles/ai-outcomes-need-numbers.svg",
+"author": "Istvan Dobrentei"
+}
+,
+
+{
+"category": "AI",
 "title": "12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices",
 "description": "A follow-up to “The LLM Is the Easy Part”. I measured my invoice agent at sca...",
 "url": "/blog/ai-invoice-agent-1000-invoices.html",
