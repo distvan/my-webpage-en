@@ -1,4 +1,224 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://www.en.dobrenteiistvan.hu/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.en.dobrenteiistvan.hu/" rel="alternate" type="text/html" /><updated>2026-12-18T16:39:27+00:00</updated><id>https://www.en.dobrenteiistvan.hu/feed.xml</id><title type="html">Döbrentei István</title><subtitle>Döbrentei István oldala</subtitle><entry><title type="html">12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices.html" rel="alternate" type="text/html" title="12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices" /><published>2026-12-18T00:00:00+00:00</published><updated>2026-12-18T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices.html"><![CDATA[<p><em>A follow-up to “The LLM Is the Easy Part”. I measured my invoice agent at scale, found a real hole that twelve test
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://www.en.dobrenteiistvan.hu/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.en.dobrenteiistvan.hu/" rel="alternate" type="text/html" /><updated>2026-12-20T13:14:38+00:00</updated><id>https://www.en.dobrenteiistvan.hu/feed.xml</id><title type="html">Döbrentei István</title><subtitle>Döbrentei István oldala</subtitle><entry><title type="html">31 Tasks, $60, and the Bugs My AI Team Didn’t Find</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-multi-agent-dev-pipeline.html" rel="alternate" type="text/html" title="31 Tasks, $60, and the Bugs My AI Team Didn’t Find" /><published>2026-12-20T00:00:00+00:00</published><updated>2026-12-20T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-multi-agent-dev-pipeline</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-multi-agent-dev-pipeline.html"><![CDATA[<p><em>The fourth article about my invoice agent. This time it is not about the agent, but about how I built it: as a PHP
+developer, in TypeScript, with my own multi-agent development pipeline.</em></p>
+
+<hr />
+
+<p><strong>TL;DR</strong></p>
+
+<ul>
+  <li>My main language is PHP. I built the whole invoice agent in TypeScript with my own pipeline of AI agents: a Planner,
+a Coder, an automatic quality gate, a QA reviewer and a Git agent. I wrote the tasks (with Claude’s help) and made
+the important decisions.</li>
+  <li>31 tasks cost about <strong>$60</strong> at API prices (as Claude Code reports it; I used a subscription) and about <strong>3 hours</strong>
+of pipeline run time, not counting my own time for writing tasks, reviewing and live runs. 17 of the 31 tasks passed
+without a single fix round.</li>
+  <li>The biggest lesson: <strong>a clear task is cheaper than a clever agent.</strong> In my case, a short section about what is out
+of scope stopped the Planner from inventing edge cases.</li>
+  <li>The pipeline built exactly what I asked for. The problems it did not find were in what I did not ask for: a missing
+check that only 1000 test invoices showed, and security holes between tasks that no single task could see.</li>
+</ul>
+
+<hr />
+
+<h2 id="why-a-pipeline">Why a pipeline</h2>
+
+<p>In my <a href="/blog/ai-invoice-agent-harness.html">first article</a> I built an AI agent that sorts supplier invoices.
+In the <a href="/blog/ai-invoice-agent-1000-invoices.html">second</a> I tested it on 1000 generated invoices,
+and in the <a href="/blog/ai-outcomes-need-numbers.html">third</a> I wrote about what those numbers mean for business.</p>
+
+<p>I work mostly in PHP. The agent framework I used, the open-source OpenWorker Harness SDK, is written in TypeScript, a
+language I know much less. I did not want to “chat” the code into existence and hope it works. I wanted a process
+where every step can be checked, and where I make the important decisions. So I used my own development pipeline,
+which I had built before for PHP and Python projects and extended for TypeScript.</p>
+
+<h2 id="how-the-pipeline-works">How the pipeline works</h2>
+
+<p>It is a plugin for Claude Code. Every task goes through the same five steps:</p>
+
+<ol>
+  <li><strong>Planner:</strong> reads my task and writes a specification, a plan and a list of steps. When the task leaves something
+open, it writes down a decision with a reason (“D1, D2, …”), so I can check it.</li>
+  <li><strong>Coder:</strong> writes the code and the tests, following the plan.</li>
+  <li><strong>QA gate:</strong> runs the tests, the strict TypeScript compiler and the linter in a Docker container
+<strong>without network access</strong>. No agent decides here; it is just pass or fail.</li>
+  <li><strong>QA reviewer:</strong> an agent checks the code against the task and the specification. If the gate fails or the reviewer
+finds something missing, the task goes back to the Coder. There are at most 3 fix rounds; if it still fails, the
+pipeline stops and a person has to look.</li>
+  <li><strong>Git agent:</strong> commits the result to a feature branch. It never pushes and never merges.</li>
+</ol>
+
+<p>My part: I wrote the tasks, with Claude helping me in a normal chat, read the Planner’s decisions, merged the
+branches, and ran the agent live with real models. The expected test results were <strong>protected files</strong>: the agents
+could read them, but not change them. So the Coder could not “fix” a failing test by changing what the test expects.</p>
+
+<h2 id="the-numbers">The numbers</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Building the agent</th>
+      <th>Measuring at scale</th>
+      <th>Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tasks</td>
+      <td>23</td>
+      <td>8</td>
+      <td><strong>31</strong></td>
+    </tr>
+    <tr>
+      <td>Cost at API prices</td>
+      <td>about $35</td>
+      <td>about $25</td>
+      <td><strong>about $60</strong></td>
+    </tr>
+    <tr>
+      <td>Pipeline run time</td>
+      <td>about 1.8 hours</td>
+      <td>about 1.1 hours</td>
+      <td><strong>about 3 hours</strong></td>
+    </tr>
+    <tr>
+      <td>Tasks with 0 fix rounds</td>
+      <td>15</td>
+      <td>2</td>
+      <td><strong>17</strong></td>
+    </tr>
+    <tr>
+      <td>Tasks with 3 fix rounds (the limit)</td>
+      <td>2</td>
+      <td>0</td>
+      <td><strong>2</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>All agents used the same model, Claude Opus 5.5. The cheapest task cost $0.66, the most expensive $6.85 (making the
+test-invoice generator use more realistic invoice texts, with 10 Planner decisions and 2 fix rounds). The measuring
+tasks were more expensive on average (about $3 against $1.50). They were bigger, touched more code, and needed more
+fix rounds: 6 of 8 needed at least one, against 8 of 23 in the first phase.</p>
+
+<p>Three times my usage limit stopped a run in the middle. Each time the pipeline continued from the step where it
+stopped, because it saves its state after every step.</p>
+
+<h2 id="lesson-1-a-clear-task-is-cheaper-than-a-clever-agent">Lesson 1: a clear task is cheaper than a clever agent</h2>
+
+<p>The third task was a validator for the model’s output. It cost <strong>$3.45</strong> and needed <strong>3 fix rounds</strong>, the maximum. The
+reason was not bad code. My task did not say what was out of scope. So the Planner made <strong>14 decisions</strong>, many of them
+about cases I never cared about (for example, what happens with JavaScript getters or Proxy objects), and the QA
+reviewer then asked for a test for every one of them.</p>
+
+<p>From the next task on, every task had a short <strong>Scope</strong> section: the input is trusted data from my own code, and
+behaviour the task does not mention needs no special handling. The next task had 6 decisions and passed without any
+fix round. This is one example, not a controlled test, and some later tasks were still expensive. But I kept the
+Scope section in every task after that.</p>
+
+<p>The agents were not the problem. My unclear task was.</p>
+
+<h2 id="lesson-2-the-reviewer-should-list-everything-at-once">Lesson 2: the reviewer should list everything at once</h2>
+
+<p>Almost all fix rounds had the same cause: the QA reviewer asked for tests for the Planner’s decisions, often one
+at a time, one per round. When it listed everything it missed in one go, one round was enough. A small change in the
+reviewer’s instructions would save money here.</p>
+
+<h2 id="lesson-3-sometimes-the-planner-was-better-than-me">Lesson 3: sometimes the Planner was better than me</h2>
+
+<p>Some of the Planner’s decisions were better than my task. In one task it decided to also check the invoice date for
+invoices waiting for approval, not only for automatic ones. The date goes into the file path, so a “date” like
+<code class="language-plaintext highlighter-rouge">../2026</code> could have pointed outside the folder. That was a security hole I had not thought of. In another task, it
+made sure that reading the PDF text does not “use up” the file’s bytes, because the PDF library could take them over,
+and my code still needs them to move the file. The decision log made these visible, and the next tasks could build on
+them.</p>
+
+<h2 id="lesson-4-and-sometimes-a-person-was-needed">Lesson 4: and sometimes a person was needed</h2>
+
+<p>One decision was technically correct but too relaxed for the business: after a failed model run, an invoice could
+still be filed automatically. I wrote a separate task to make this stricter: if the model run fails, the invoice
+always goes to a person. An agent can follow rules. Deciding how careful a business process must be is still my job.</p>
+
+<h2 id="lesson-5-the-gate-cannot-test-what-it-cannot-reach">Lesson 5: the gate cannot test what it cannot reach</h2>
+
+<p>The QA gate runs without network and without API keys, on purpose. So it cannot test the real agent framework or the
+real model. The first live runs found two bugs that all the tests missed: a folder path that the framework wanted as
+an absolute path, and timeouts when a local model ran on a normal CPU. Tests check the code. Only live runs check the
+connection to the outside world.</p>
+
+<h2 id="problems-in-my-pipeline">Problems in my pipeline</h2>
+
+<p>The project also found problems in my pipeline:</p>
+
+<ul>
+  <li><strong>The automatic formatter changed a protected file.</strong> The linter’s “fix” step formatted the expected test results
+too. The Git agent correctly refused to commit the change, but the run got stuck. The fix: the automatic fix step
+must skip protected files.</li>
+  <li><strong>The test image for TypeScript is shared</strong> between all TypeScript projects, and updating the plugin overwrites
+changes made for one project.</li>
+  <li><strong>The plugin version on my machine was old</strong>, and the TypeScript support only came with the next version.</li>
+</ul>
+
+<h2 id="what-the-pipeline-did-not-find">What the pipeline did not find</h2>
+
+<p>This is the most important part for me.</p>
+
+<p><strong>A missing check.</strong> My code checked the invoice number, the date, the amount and the currency against the invoice
+text, but not the supplier name. Every task passed, every review passed. Only the test with 1000 invoices showed that
+an invoice could be filed automatically under the wrong supplier. The pipeline checks the code against the task. If
+the task does not ask for something, nobody checks it.</p>
+
+<p><strong>Security holes between tasks.</strong> A separate security review afterwards, which I did with Claude outside the pipeline,
+found problems that no single task could show:</p>
+
+<ul>
+  <li>The file that is analysed and the file that is filed can be different, if someone changes the file in between
+(each step was correct on its own, but they were built in different tasks).</li>
+  <li>A symbolic link could make the agent read a different PDF than the one in the folder.</li>
+  <li>The file name is not scanned for hidden instructions (only the PDF text is), and it is printed to the terminal
+without filtering.</li>
+  <li>There is no limit on how many invoices or how much money one run may use.</li>
+</ul>
+
+<p>These holes are still open. They are listed in the project’s README under “Security: not production-ready”.</p>
+
+<p>The reason is not code quality. The reason is that <strong>nobody looked at the whole flow of data</strong>, and there was
+<strong>no threat model</strong>: no written list of what an attacker can do and what we protect.</p>
+
+<h2 id="what-i-will-add-to-the-pipeline">What I will add to the pipeline</h2>
+
+<ul>
+  <li><strong>A threat model written by a person</strong>, as a protected file: what we protect, which inputs are untrusted (the file
+name too), what an attacker can do (“can write into the incoming folder”), and what is out of scope.</li>
+  <li><strong>Deterministic tools first:</strong> secret scanning, static analysis and a dependency audit, before any AI review.</li>
+  <li><strong>Security on three levels:</strong> a threat step in the Planner, a security review per task, and a full audit at every
+milestone. The milestone audit is the one that would have caught the “analysed file is not the filed file” problem.</li>
+  <li><strong>A test for the security agent:</strong> this project in its current state is a good labelled test set, with at least
+five known findings.</li>
+</ul>
+
+<h2 id="what-i-take-away-from-this">What I take away from this</h2>
+
+<ol>
+  <li><strong>A clear task is cheaper than a clever agent.</strong> Say what is out of scope.</li>
+  <li><strong>Keep the decisions visible.</strong> The decision log showed me where the agents were better than me, and where they
+were wrong.</li>
+  <li><strong>Protect what the agents must not change.</strong> Expected results are the contract.</li>
+  <li><strong>A pipeline checks what you asked for.</strong> It cannot find what you forgot to ask. For that you need large tests,
+live runs and a threat model.</li>
+  <li><strong>The decisions about risk stay with a person.</strong> The agents did most of the work. The careful part was still mine.</li>
+</ol>
+
+<p>The pipeline is not public yet. The invoice agent it built is public, with all its tasks, specifications, decision
+logs and final QA reviews (the cost logs and the reviews of failed rounds are not in it):
+<strong><a href="https://github.com/distvan/invoice-triage-agent">github.com/distvan/invoice-triage-agent</a></strong></p>
+
+<h2 id="how-i-wrote-this">How I wrote this</h2>
+
+<p>I wrote this article with the help of Claude (Anthropic). The idea, the project, the pipeline, the numbers and the
+conclusions are mine. Claude helped me turn my notes into English text and collect the numbers from the pipeline’s
+logs. Claude also helped me write the tasks and did the security review with me, as I describe above. I use AI on
+purpose where it helps me, and I check the result and take responsibility for it.</p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[The fourth article about my invoice agent. This time it is not about the agent, but about how I built it: as a PHP developer, in TypeScript, with my own multi-agent development pipeline.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/ai-multi-agent-dev-pipeline.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/ai-multi-agent-dev-pipeline.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices</title><link href="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices.html" rel="alternate" type="text/html" title="12 Out of 12 Proved Almost Nothing: Testing My AI Agent on 1000 Invoices" /><published>2026-12-18T00:00:00+00:00</published><updated>2026-12-18T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/ai-invoice-agent-1000-invoices.html"><![CDATA[<p><em>A follow-up to “The LLM Is the Easy Part”. I measured my invoice agent at scale, found a real hole that twelve test
 invoices never showed, fixed it, and measured again.</em></p>
 
 <hr />
@@ -1638,100 +1858,4 @@ that only one thread at a time can execute the critical section...
   <li><strong>Resuming a long, stale history instead of starting fresh with a summary</strong> -&gt; the model has to sort the parts that still matter from the parts that don’t, using tokens and attention that a short, curated summary wouldn’t have spent at all.</li>
 </ul>
 
-<p>That closes out Domain 1. Every part built on the one before it — a loop that could call tools, a coordinator that could delegate, subagents that got exactly the context they needed, workflows that enforced their own rules instead of asking nicely, hooks that intercepted what the tools saw and did, two shapes of decomposition for two shapes of problem, and now, sessions that outlive the process that started them.</p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[How a saved session is just the agentic loop's messages list written to disk - resuming a name to continue where it left off, forking a session so two branches share a baseline without redoing work, and why a blind resume can't be trusted to notice a changed file without being told, or restarted fresh with a summary.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/manage-session-state.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/manage-session-state.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Task Decomposition Strategies</title><link href="https://www.en.dobrenteiistvan.hu/blog/task-decomposition-strategies.html" rel="alternate" type="text/html" title="Task Decomposition Strategies" /><published>2026-08-05T00:00:00+00:00</published><updated>2026-08-05T00:00:00+00:00</updated><id>https://www.en.dobrenteiistvan.hu/blog/task-decomposition-strategies</id><content type="html" xml:base="https://www.en.dobrenteiistvan.hu/blog/task-decomposition-strategies.html"><![CDATA[<p><em>Part 6 · Domain 1, Task 1.6 - Task decomposition strategies for complex workflows</em></p>
-
-<h2 id="two-shapes-one-question">Two shapes, one question</h2>
-
-<p>Every part so far has used one shape of loop: give the model a goal and some tools, let it call whatever it wants, keep going until it stops. That shape has a name — dynamic decomposition — but until now the series never had to name it, because there was nothing to contrast it with.</p>
-
-<p>Task 1.6 introduces the contrast. The objective’s own examples are about code review and test-writing, not customer support, so this part switches examples too, the way Part 3 did. The fake project this time is three short files: <code class="language-plaintext highlighter-rouge">auth.py</code>, which checks who’s calling before doing anything, and <code class="language-plaintext highlighter-rouge">orders.py</code> and <code class="language-plaintext highlighter-rouge">payments.py</code>, which don’t. No single file looks broken on its own — the problem only shows up once you compare them.</p>
-
-<p>The question Task 1.6 asks is: given a workflow like that, do you hand the model a goal and let it figure out the steps, or do you write the steps yourself and have the model fill in each one? Both are legitimate. Picking the wrong one for a given job is the actual mistake this task is testing for.</p>
-
-<h2 id="a-fixed-sequence-prompt-chaining">A fixed sequence: prompt chaining</h2>
-
-<p>The first pattern doesn’t use the agentic loop at all. It’s a short Python function that calls the model once per file, then once more at the end. Notice that <code class="language-plaintext highlighter-rouge">review_file</code> takes one file, not all three — that’s deliberate. Pasting every file into a single prompt and asking for one combined review works fine for three short files, but it stops working as the project grows: the more content competes for the model’s attention in one pass, the more likely it is to give some files a thorough read and others a shallow skim. This is what the objective calls attention dilution, and per-file passes sidestep it entirely — no file ever has to share attention with another during its own review.</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">review_file</span><span class="p">(</span><span class="n">file_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="n">messages</span><span class="p">.</span><span class="n">create</span><span class="p">(</span>
-        <span class="n">model</span><span class="o">=</span><span class="n">MODEL</span><span class="p">,</span>
-        <span class="n">max_tokens</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span>
-        <span class="n">system</span><span class="o">=</span><span class="n">REVIEW_SYSTEM_PROMPT</span><span class="p">,</span>
-        <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s">"role"</span><span class="p">:</span> <span class="s">"user"</span><span class="p">,</span> <span class="s">"content"</span><span class="p">:</span> <span class="sa">f</span><span class="s">"File: </span><span class="si">{</span><span class="n">file_name</span><span class="si">}</span><span class="se">\n\n</span><span class="si">{</span><span class="n">content</span><span class="si">}</span><span class="s">"</span><span class="p">}],</span>
-    <span class="p">)</span>
-    <span class="k">return</span> <span class="n">extract_text</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
-
-
-<span class="k">def</span> <span class="nf">run_chained_review</span><span class="p">(</span><span class="n">files</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">str</span><span class="p">]:</span>
-    <span class="n">per_file</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">review_file</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">content</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">content</span> <span class="ow">in</span> <span class="n">files</span><span class="p">.</span><span class="n">items</span><span class="p">()}</span>
-    <span class="k">return</span> <span class="n">per_file</span><span class="p">,</span> <span class="n">integrate_findings</span><span class="p">(</span><span class="n">per_file</span><span class="p">)</span>
-</code></pre></div></div>
-
-<p><code class="language-plaintext highlighter-rouge">run_chained_review</code> always makes exactly <code class="language-plaintext highlighter-rouge">len(files) + 1</code> calls to the model: one per file, plus one integration pass at the end. That count is decided by the Python code before the first API call ever goes out — the model has no say in how many files get reviewed or when the integration pass happens. That’s the whole definition of prompt chaining: a fixed sequence, written in code, where each step’s output becomes the next step’s input.</p>
-
-<p><code class="language-plaintext highlighter-rouge">integrate_findings</code> is the second half of the chain. It gets every file’s findings at once and looks specifically for patterns that no single-file review could catch:</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">integrate_findings</span><span class="p">(</span><span class="n">per_file_findings</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="n">bundle</span> <span class="o">=</span> <span class="s">"</span><span class="se">\n\n</span><span class="s">"</span><span class="p">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s">"--- </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s"> ---</span><span class="se">\n</span><span class="si">{</span><span class="n">findings</span><span class="si">}</span><span class="s">"</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">findings</span> <span class="ow">in</span> <span class="n">per_file_findings</span><span class="p">.</span><span class="n">items</span><span class="p">())</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="n">messages</span><span class="p">.</span><span class="n">create</span><span class="p">(</span>
-        <span class="n">model</span><span class="o">=</span><span class="n">MODEL</span><span class="p">,</span> <span class="n">max_tokens</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">system</span><span class="o">=</span><span class="n">INTEGRATION_SYSTEM_PROMPT</span><span class="p">,</span> <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s">"role"</span><span class="p">:</span> <span class="s">"user"</span><span class="p">,</span> <span class="s">"content"</span><span class="p">:</span> <span class="n">bundle</span><span class="p">}]</span>
-    <span class="p">)</span>
-    <span class="k">return</span> <span class="n">extract_text</span><span class="p">(</span><span class="n">response</span><span class="p">)</span>
-</code></pre></div></div>
-
-<p>Both functions end the same way: pull the text block out of the response and return it. That’s common enough between them — and with the loop in Pattern 2 below — that it’s its own small function, <code class="language-plaintext highlighter-rouge">extract_text</code>, instead of being repeated three times.</p>
-
-<p>Running this against the three-file project, the per-file pass flagged <code class="language-plaintext highlighter-rouge">payments.py</code> for missing an amount check and <code class="language-plaintext highlighter-rouge">orders.py</code> and <code class="language-plaintext highlighter-rouge">auth.py</code> for their own local issues — each file reviewed with no idea the others exist. The integration pass then caught something none of them could: <code class="language-plaintext highlighter-rouge">auth.py</code>’s review flagged a missing <code class="language-plaintext highlighter-rouge">try/except</code> around its database call, and the integration pass pointed out that <code class="language-plaintext highlighter-rouge">orders.py</code> and <code class="language-plaintext highlighter-rouge">payments.py</code> make the same kind of database call with no such flag anywhere in their own reviews — an inconsistency that’s only visible once you can see all three findings side by side.</p>
-
-<h2 id="no-fixed-sequence-dynamic-decomposition">No fixed sequence: dynamic decomposition</h2>
-
-<p>The second pattern is the agentic loop from Part 1, unchanged, pointed at a more open-ended goal: figure out what to test first in a codebase you haven’t seen yet.</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">DYNAMIC_SYSTEM_PROMPT</span> <span class="o">=</span> <span class="p">(</span>
-    <span class="s">"You are planning test coverage for a legacy codebase. Use list_files and "</span>
-    <span class="s">"read_file to explore it. Decide yourself which files are worth reading "</span>
-    <span class="s">"and in what order — nothing here fixes that in advance. When you're "</span>
-    <span class="s">"done, give a prioritized list of what to test first and why."</span>
-<span class="p">)</span>
-
-
-<span class="k">def</span> <span class="nf">run_dynamic_investigation</span><span class="p">(</span><span class="n">goal</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="k">return</span> <span class="n">run_agentic_loop</span><span class="p">(</span>
-        <span class="n">user_message</span><span class="o">=</span><span class="n">goal</span><span class="p">,</span>
-        <span class="n">system</span><span class="o">=</span><span class="n">DYNAMIC_SYSTEM_PROMPT</span><span class="p">,</span>
-        <span class="n">tools</span><span class="o">=</span><span class="n">DYNAMIC_TOOLS</span><span class="p">,</span>
-        <span class="n">tool_impls</span><span class="o">=</span><span class="n">DYNAMIC_TOOL_IMPLS</span><span class="p">,</span>
-    <span class="p">)</span>
-</code></pre></div></div>
-
-<p>Nothing in this code decides how many times <code class="language-plaintext highlighter-rouge">read_file</code> gets called, or in what order. On an actual run, the model listed the files, read all three, and ranked <code class="language-plaintext highlighter-rouge">payments.py</code> first — not because a fixed rule said “financial code first,” but because reading it surfaced two separate problems at once (no caller check, no amount check), which made it the most convincing candidate for “test this before anything else” once the model could see both issues together. A fixed pipeline could easily have been written to always review files in the same order, but it couldn’t have produced that specific reasoning without first reading the file and discovering what was actually wrong with it. That’s what “adapts as dependencies are discovered” means in practice: the plan is a consequence of what got found, not a template filled in afterward.</p>
-
-<p>You can find the full file on <a href="https://github.com/distvan/claude-exam-objectives/blob/master/1.6%20Task%20decomposition%20strategies/task_decomposition_minimal.py">GitHub</a>. A <a href="https://github.com/distvan/claude-exam-objectives/blob/master/1.6%20Task%20decomposition%20strategies/task_decomposition_minimal.php">PHP port</a> is available too, built the same way as the earlier parts.</p>
-
-<h2 id="picking-one-over-the-other">Picking one over the other</h2>
-
-<p>The three files in this example are small enough that either pattern could technically handle both jobs. The point isn’t that one pattern is better — it’s that they fit different shapes of problem, and the shape of the problem is usually obvious before you write a line of code.</p>
-
-<p>A code review over a known, fixed set of files is predictable: you already know how many files there are, and every one of them deserves the same kind of local pass before anything looks at all of them together. That predictability is exactly what a fixed pipeline is good at — it guarantees every file gets reviewed, once, in isolation, with no risk of the model deciding one file doesn’t need a look.</p>
-
-<p>“What should we test first in a codebase we don’t know yet” isn’t predictable the same way. There’s no fixed number of files worth reading, and which ones matter depends entirely on what’s in them — something you can’t know until you’ve looked. Forcing that into a fixed sequence means either reading every file whether it’s relevant or not, or guessing at relevance before you have any evidence for the guess. Letting the model decide, one <code class="language-plaintext highlighter-rouge">read_file</code> call at a time, means it only goes deeper where the code actually gives it a reason to.</p>
-
-<h2 id="critical-design-decisions">Critical design decisions</h2>
-
-<ul>
-  <li><strong>The step count is the tell</strong>: if you can write down the exact number and order of steps before running anything, that’s a sign the job wants prompt chaining. If the right number of steps depends on what the first few steps find, that’s dynamic decomposition.</li>
-  <li><strong>Isolation is a feature, not a limitation</strong>: <code class="language-plaintext highlighter-rouge">review_file</code>’s system prompt explicitly tells it not to comment on other files. A per-file pass that tries to reason about the whole project defeats the purpose of splitting the work up in the first place.</li>
-  <li><strong>The integration pass needs everything, not a summary</strong>: <code class="language-plaintext highlighter-rouge">integrate_findings</code> receives every file’s findings verbatim. A cross-file inconsistency is easy to miss if one side of it got paraphrased away before the comparison happened.</li>
-  <li><strong>Dynamic decomposition is just the ordinary agentic loop</strong>: nothing about <code class="language-plaintext highlighter-rouge">run_dynamic_investigation</code> is new. Task 1.6 isn’t asking you to build a different mechanism — it’s asking you to recognize when the mechanism you already have is the right choice, and when it isn’t.</li>
-</ul>
-
-<h2 id="consequences">Consequences</h2>
-
-<ul>
-  <li><strong>Forcing an open-ended investigation into a fixed pipeline</strong> -&gt; either every file gets the same depth of attention whether it needs it or not, or someone has to guess in advance which files matter, before any evidence exists to base that guess on.</li>
-  <li><strong>Letting a predictable review run as an open-ended investigation</strong> -&gt; the model might decide one file doesn’t need a look, or spend disproportionate effort on one file while skimming another, since nothing guarantees uniform coverage.</li>
-  <li><strong>A per-file pass that isn’t told to stay isolated</strong> -&gt; it starts reasoning about files it hasn’t actually read yet, producing cross-file claims that are really just guesses dressed up as findings.</li>
-  <li><strong>An integration pass fed summaries instead of full findings</strong> -&gt; the one thing it exists to catch — inconsistency between files — is exactly what a summary is most likely to smooth over.</li>
-</ul>
-
-<p>The two patterns aren’t competitors. A production review pipeline can run prompt chaining for the parts of the job that are genuinely predictable, and drop into dynamic decomposition the moment a step’s next move actually depends on what it just found.</p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[Prompt chaining versus dynamic decomposition - a fixed per-file review pipeline that avoids attention dilution, an integration pass that catches cross-file drift no single review can, an agentic loop that decides its own step count while exploring an unfamiliar codebase, and how the shape of the problem tells you which pattern fits.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/task-decomposition-strategies.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/task-decomposition-strategies.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
+<p>That closes out Domain 1. Every part built on the one before it — a loop that could call tools, a coordinator that could delegate, subagents that got exactly the context they needed, workflows that enforced their own rules instead of asking nicely, hooks that intercepted what the tools saw and did, two shapes of decomposition for two shapes of problem, and now, sessions that outlive the process that started them.</p>]]></content><author><name>Istvan Dobrentei</name></author><category term="AI" /><category term="Claude" /><summary type="html"><![CDATA[How a saved session is just the agentic loop's messages list written to disk - resuming a name to continue where it left off, forking a session so two branches share a baseline without redoing work, and why a blind resume can't be trusted to notice a changed file without being told, or restarted fresh with a summary.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/manage-session-state.svg" /><media:content medium="image" url="https://www.en.dobrenteiistvan.hu/assets/images/articles/manage-session-state.svg" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>

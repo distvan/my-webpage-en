@@ -2,6 +2,16 @@
 
 {
 "category": "AI",
+"title": "31 Tasks, $60, and the Bugs My AI Team Didn't Find",
+"description": "The fourth article about my invoice agent. This time it is not about the agen...",
+"url": "/blog/ai-multi-agent-dev-pipeline.html",
+"image": "/assets/images/articles/ai-multi-agent-dev-pipeline.svg",
+"author": "Istvan Dobrentei"
+}
+,
+
+{
+"category": "AI",
 "title": "Clients Buy Outcomes. Outcomes Need Numbers.",
 "description": "This is a follow-up to my two articles about my invoice agent. There is no co...",
 "url": "/blog/ai-outcomes-need-numbers.html",
